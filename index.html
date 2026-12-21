@@ -10,7 +10,6 @@
     :root {
       color-scheme: dark;
       --night: #170d16;
-      --plum: #281627;
       --rose: #e89bb2;
       --rose-light: #ffd8e2;
       --cream: #fff4ec;
@@ -35,236 +34,175 @@
     }
 
     body::before {
-      position: fixed;
-      z-index: 0;
-      inset: 12px;
-      border: 1px solid rgb(231 200 165 / 15%);
-      border-radius: 22px;
-      content: "";
-      pointer-events: none;
+      position: fixed; z-index: 0; inset: 12px;
+      border: 1px solid rgb(231 200 165 / 15%); border-radius: 22px;
+      content: ""; pointer-events: none;
     }
 
     button { font: inherit; }
     #stars { position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
     .star {
-      position: absolute;
-      color: var(--rose-light);
-      text-shadow: 0 0 15px #ff9fbe;
-      opacity: 0;
-      animation: drift linear infinite;
+      position: absolute; color: var(--rose-light); text-shadow: 0 0 15px #ff9fbe;
+      opacity: 0; animation: drift linear infinite;
     }
     @keyframes drift {
       0% { transform: translate3d(0, -8vh, 0) rotate(0); opacity: 0; }
-      12% { opacity: .65; }
-      85% { opacity: .4; }
+      12% { opacity: .65; } 85% { opacity: .4; }
       100% { transform: translate3d(var(--shift), 108vh, 0) rotate(300deg); opacity: 0; }
     }
 
+    /* Transisi halus antar layar */
+    .veil {
+      position: fixed; inset: 0; z-index: 45; pointer-events: none;
+      opacity: 0; backdrop-filter: blur(0px);
+      background: radial-gradient(circle at 50% 50%, #ff9ec033, #120912e6);
+      transition: opacity .65s cubic-bezier(.22, 1, .36, 1), backdrop-filter .65s ease;
+    }
+    .veil.active { opacity: 1; backdrop-filter: blur(10px); }
+
+    /* Pembuka kembang api love */
+    .intro-overlay {
+      position: fixed; inset: 0; z-index: 50;
+      display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 45%, #34192d 0%, #120912 75%);
+      transition: opacity .85s cubic-bezier(.22, 1, .36, 1), transform .85s cubic-bezier(.22, 1, .36, 1);
+    }
+    .intro-overlay.hide { opacity: 0; transform: scale(1.05); pointer-events: none; }
+    #fireworkCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .intro-ui {
+      position: relative; z-index: 2; text-align: center; padding: 24px;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .intro-title {
+      margin: 0; font-size: clamp(32px, 8vw, 54px); font-weight: 400;
+      color: var(--rose-light); text-shadow: 0 0 28px #ff8ab288;
+    }
+    .intro-sub { margin: 0; color: var(--muted); font: 13px/1.7 var(--sans); }
+
     .topline, main { position: relative; z-index: 1; }
     .topline {
-      padding: 34px 18px 0;
-      color: #d5b6c5;
-      text-align: center;
-      font: 9px var(--sans);
-      letter-spacing: .42em;
+      padding: 34px 18px 0; color: #d5b6c5; text-align: center;
+      font: 9px var(--sans); letter-spacing: .42em;
     }
-    main { width: min(100%, 650px); margin: auto; padding: 30px 24px 60px; }
-    .screen { text-align: center; animation: appear .75s ease both; }
+    main { width: min(100%, 650px); margin: auto; padding: 26px 24px 60px; }
+    .screen { text-align: center; animation: smoothIn .85s cubic-bezier(.22, 1, .36, 1) both; }
     .screen[hidden] { display: none; }
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes smoothIn {
+      from { opacity: 0; transform: translateY(20px) scale(.985); filter: blur(6px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
     .eyebrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 12px 0 16px;
-      color: var(--gold);
-      font: 9px var(--sans);
-      letter-spacing: .28em;
-      text-transform: uppercase;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin: 12px 0 16px; color: var(--gold); font: 9px var(--sans);
+      letter-spacing: .28em; text-transform: uppercase;
     }
     .eyebrow::before, .eyebrow::after {
-      width: 28px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #e7c8a5a8);
-      content: "";
+      width: 28px; height: 1px; background: linear-gradient(90deg, transparent, #e7c8a5a8); content: "";
     }
     .eyebrow::after { transform: rotate(180deg); }
     h1, h2 { font-weight: 400; }
     h1 {
-      margin: 10px 0 14px;
-      color: var(--cream);
-      font-size: clamp(48px, 12vw, 78px);
-      line-height: 1;
-      letter-spacing: -.045em;
-      text-shadow: 0 0 40px #ef8fb02b;
+      margin: 10px 0 14px; color: var(--cream);
+      font-size: clamp(48px, 12vw, 78px); line-height: 1; letter-spacing: -.045em;
     }
     h1 em { color: var(--rose); font-style: italic; }
     h2 {
-      margin: 14px auto 22px;
-      color: var(--rose-light);
-      font-size: clamp(29px, 7vw, 43px);
-      line-height: 1.18;
-      letter-spacing: -.025em;
+      margin: 14px auto 22px; color: var(--rose-light);
+      font-size: clamp(29px, 7vw, 43px); line-height: 1.18; letter-spacing: -.025em;
     }
-    .lead {
-      max-width: 390px;
-      margin: 0 auto;
-      color: var(--muted);
-      font: 13px/1.9 var(--sans);
-      letter-spacing: .025em;
-    }
-
+    .lead { max-width: 390px; margin: 0 auto; color: var(--muted); font: 13px/1.9 var(--sans); }
     .date-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 16px;
-      padding: 7px 14px;
-      border: 1px solid rgb(231 200 165 / 28%);
-      border-radius: 999px;
-      background: rgb(40 22 39 / 68%);
-      color: var(--rose-light);
-      font: 11px var(--sans);
-      letter-spacing: .06em;
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 7px 14px;
+      border: 1px solid rgb(231 200 165 / 28%); border-radius: 999px;
+      background: rgb(40 22 39 / 68%); color: var(--rose-light); font: 11px var(--sans);
     }
 
+    /* Bingkai Buket Besar di Bawah */
     .visual {
-      position: relative;
-      width: min(100%, 410px);
-      aspect-ratio: 9 / 14.5;
-      max-height: 72svh;
-      min-height: 360px;
-      margin: 26px auto 16px;
-      overflow: hidden;
-      border: 1px solid rgb(255 220 230 / 22%);
-      border-radius: 210px 210px 25px 25px;
-      background: #1b111c;
+      position: relative; width: min(100%, 430px); aspect-ratio: 9 / 14.5;
+      max-height: 72svh; min-height: 390px; margin: 24px auto 16px; overflow: hidden;
+      border: 1px solid rgb(255 220 230 / 22%); border-radius: 210px 210px 25px 25px;
+      background: radial-gradient(ellipse at 50% 82%, #4a273d 0%, #20111f 58%, #120b14 100%);
       box-shadow: 0 28px 80px #0008, 0 0 0 7px rgb(231 200 165 / 4%);
     }
     .visual::after {
-      position: absolute;
-      z-index: 2;
-      inset: 10px;
-      border: 1px solid rgb(255 232 222 / 20%);
-      border-radius: 200px 200px 18px 18px;
-      content: "";
-      pointer-events: none;
+      position: absolute; z-index: 4; inset: 10px;
+      border: 1px solid rgb(255 232 222 / 20%); border-radius: 200px 200px 18px 18px;
+      content: ""; pointer-events: none;
     }
-    .visual.interactive { cursor: pointer; }
-    .art-layer {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(ellipse at 50% 44%, #563044, #241421 63%, #130c15);
+    .bouquet-stage {
+      position: relative; width: 100%; height: 100%;
+      transform-origin: 50% 96%;
+      animation: grandSway 5.2s ease-in-out infinite;
     }
-
-    /* Animasi Bunga */
-    .bouquet-art {
-      position: relative;
-      width: 78%;
-      height: 72%;
-      transform-origin: 50% 92%;
-      filter: drop-shadow(0 16px 24px #0009);
-      animation: bouquetSway 4.2s ease-in-out infinite;
+    @keyframes grandSway {
+      0%, 100% { transform: rotate(-1.8deg) translateY(0); }
+      50% { transform: rotate(1.8deg) translateY(-6px); }
     }
-    @keyframes bouquetSway {
-      0%, 100% { transform: rotate(-2.5deg) translateY(2px); }
-      50% { transform: rotate(2.5deg) translateY(-8px); }
-    }
-    .stems {
-      position: absolute; top: 38%; left: 50%; width: 5px; height: 43%;
-      border-radius: 8px;
-      background: linear-gradient(90deg, #23432e, #8baa6b, #1c3828);
-      box-shadow: -42px 18px 0 -1px #547b4b, 42px 18px 0 -1px #547b4b;
-    }
-    .bloom {
-      position: absolute; top: 19%; left: 50%; width: 58px; height: 68px;
+    .bouquet-wrap {
+      position: absolute; left: 50%; bottom: 0; width: 68%; height: 28%;
       transform: translateX(-50%);
-      animation: bloomPulse 3.2s ease-in-out infinite;
+      clip-path: polygon(6% 0, 94% 0, 70% 100%, 30% 100%);
+      background: repeating-linear-gradient(108deg, #8b6552 0 7px, #d8b594 7px 14px, #b48a69 14px 19px);
+      z-index: 3;
     }
-    .bloom::before, .bloom::after {
-      position: absolute; inset: 0; border-radius: 80% 80% 45% 45%;
-      background: linear-gradient(145deg, #ffe2e8, #e9789b 65%, #a93863);
-      box-shadow: 0 0 20px #f28eb255; content: "";
+    .bouquet-ribbon {
+      position: absolute; left: 50%; bottom: 20%; width: 92px; height: 28px;
+      transform: translateX(-50%); border: 7px solid #f09bb6; border-radius: 999px;
+      box-shadow: 0 0 18px #f09bb666; z-index: 4;
     }
-    .bloom::after { transform: rotate(55deg) scale(.82); background: linear-gradient(145deg, #ffd5df, #d95e88); }
-    .bloom i {
-      position: absolute; z-index: 2; top: 17px; left: 17px; width: 28px; height: 45px;
-      transform: rotate(-18deg); border-radius: 80%;
-      background: linear-gradient(145deg, #fff0f2, #e75f8c);
+    .flower-cluster { position: absolute; inset: 0; z-index: 2; }
+    .f-item {
+      position: absolute; transform: translate(-50%, -50%);
+      animation: petalBreath 3.6s ease-in-out infinite;
     }
-    .bloom.b2 { top: 29%; left: 25%; transform: translateX(-50%) scale(.75) rotate(-22deg); animation-delay: .4s; }
-    .bloom.b3 { top: 28%; left: 75%; transform: translateX(-50%) scale(.8) rotate(20deg); animation-delay: .8s; }
-    .bloom.b4 { top: 13%; left: 37%; transform: translateX(-50%) scale(.7) rotate(-12deg); animation-delay: 1.2s; }
-    .bloom.b5 { top: 13%; left: 65%; transform: translateX(-50%) scale(.72) rotate(12deg); animation-delay: 1.6s; }
-    @keyframes bloomPulse {
+    @keyframes petalBreath {
       0%, 100% { filter: brightness(1); }
-      50% { filter: brightness(1.18) drop-shadow(0 0 12px #ff9fbe88); }
+      50% { filter: brightness(1.16) drop-shadow(0 0 10px #ff9ec277); }
     }
-    .paper {
-      position: absolute; bottom: 10%; left: 50%; width: 65%; height: 31%; transform: translateX(-50%);
-      clip-path: polygon(7% 0, 93% 0, 67% 100%, 33% 100%);
-      background: repeating-linear-gradient(105deg, #8f6b56 0 7px, #d4b18e 7px 13px, #b28b69 13px 17px);
-    }
-    .ribbon {
-      position: absolute; bottom: 22%; left: 50%; width: 68px; height: 28px; transform: translateX(-50%);
-      border: 7px solid #e98eaa; border-radius: 50%;
-    }
+    .rose-f { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe6ed, #eb789c 62%, #9d2e58); box-shadow: inset 0 0 10px #6d193b; }
+    .lily-f { width: 62px; height: 62px; border-radius: 75% 20% 75% 20%; background: linear-gradient(135deg, #fff5f8, #f7b6cb 60%, #d46b93); }
+    .tulip-f { width: 44px; height: 54px; border-radius: 50% 50% 24% 24%; background: linear-gradient(180deg, #ffd1e1, #e05a89); }
+    .daisy-f { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle, #ffe47a 0 32%, #ffffff 34% 100%); box-shadow: 0 0 10px #fff4; }
+    .leaf-f { width: 22px; height: 74px; border-radius: 90% 10% 90% 10%; background: linear-gradient(180deg, #6ba377, #244732); z-index: 1; }
+    .baby-f { width: 10px; height: 10px; border-radius: 50%; background: #fff4f8; box-shadow: 0 0 9px #fff; }
 
-    /* Animasi Hati */
-    .heart-art::before {
-      content: ""; position: absolute; width: 210px; height: 210px; border-radius: 50%;
-      background: radial-gradient(circle, #ff6b9d55 0%, transparent 70%);
-      animation: haloPulse 2s ease-in-out infinite; pointer-events: none;
+    /* Hati interaktif balon & tabrak layar */
+    .heart-stage {
+      position: relative; width: 100%; height: 340px; margin: 18px auto 14px;
+      display: grid; place-items: center;
     }
-    .heart-art svg {
-      position: relative; z-index: 1; width: 78%; max-height: 78%;
-      animation: heartBeat2x 1.45s ease-in-out infinite;
+    .balloon-heart {
+      position: fixed; left: 50%; top: 52%; z-index: 55;
+      width: 156px; height: 146px; margin-left: -78px; margin-top: -73px;
+      border: 0; background: none; padding: 0; cursor: pointer;
+      filter: drop-shadow(0 0 26px #fa426d99);
+      transition: transform .28s cubic-bezier(.22, 1, .36, 1);
+      animation: idlePulse 1.6s ease-in-out infinite;
     }
-    .heart-art .inside {
-      position: absolute; z-index: 2; top: 48%; left: 50%; transform: translate(-50%, -50%);
-      color: #fff0f5; font: 700 clamp(12px, 3vw, 18px) var(--sans); letter-spacing: 2px;
-      white-space: nowrap; animation: textGlow 2.2s ease-in-out infinite;
+    .balloon-heart::after { content: none; }
+    .balloon-heart.launched { animation: none; transition: none; }
+    @keyframes idlePulse {
+      0%, 100% { transform: scale(var(--s, 1)); }
+      50% { transform: scale(calc(var(--s, 1) * 1.07)); }
     }
-    .heart-ring {
-      position: absolute; z-index: 1; width: 170px; height: 170px;
-      border: 2px solid #ffc5d5aa; border-radius: 50%; opacity: 0; pointer-events: none;
+    .balloon-label {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      color: #fff2f6; font: 700 14px var(--sans); letter-spacing: 2px;
+      text-shadow: 0 0 12px #fff; pointer-events: none;
     }
-    .heart-ring.burst { animation: ringExpand .85s ease-out forwards; }
-    @keyframes heartBeat2x {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px #fa426d88); }
-      14% { transform: scale(1.12); filter: drop-shadow(0 0 32px #ff7aa6cc); }
-      28% { transform: scale(.98); }
-      42% { transform: scale(1.07); filter: drop-shadow(0 0 26px #fa426daa); }
-      70% { transform: scale(1); }
-    }
-    @keyframes haloPulse {
-      0%, 100% { transform: scale(.85); opacity: .45; }
-      50% { transform: scale(1.22); opacity: .9; }
-    }
-    @keyframes ringExpand {
-      0% { transform: scale(.65); opacity: .9; }
-      100% { transform: scale(1.75); opacity: 0; }
-    }
-    @keyframes textGlow {
-      0%, 100% { opacity: .88; text-shadow: 0 0 10px #fff; }
-      50% { opacity: 1; text-shadow: 0 0 22px #ffd8e2, 0 0 8px #fff; }
-    }
+    .heart-meter { color: var(--gold); font: 12px var(--sans); letter-spacing: .08em; }
 
-    .tap-hint {
-      position: absolute; z-index: 3; left: 50%; bottom: 18px; transform: translateX(-50%);
-      padding: 6px 12px; border-radius: 999px; background: rgb(23 13 22 / 78%);
-      border: 1px solid rgb(255 216 226 / 35%); color: var(--rose-light);
-      font: 10px var(--sans); letter-spacing: .08em; white-space: nowrap;
+    /* Hujan hati setelah menabrak layar */
+    .rain-layer { position: fixed; inset: 0; z-index: 56; pointer-events: none; overflow: hidden; }
+    .rain-heart {
+      position: absolute; top: -30px; color: var(--rose-light);
+      text-shadow: 0 0 12px #ff92b8; animation: rainFall linear forwards;
     }
-    .micro { margin: 14px auto 23px; color: #bda8b8; font: 11px/1.8 var(--sans); letter-spacing: .055em; }
+    @keyframes rainFall {
+      to { transform: translate3d(var(--driftX, 24px), 108vh, 0) rotate(220deg); opacity: .15; }
+    }
 
     .story-card, .letter-card {
       max-width: 490px; margin: 26px auto 22px; padding: 29px clamp(22px, 6vw, 34px);
@@ -273,35 +211,30 @@
       box-shadow: 0 20px 60px #0006; text-align: left;
     }
     .story-card p, .letter-card p { margin: 0 0 15px; color: #eee0e7; font-size: 16px; line-height: 1.9; }
-    .story-card p:last-child, .letter-card p:last-child { margin-bottom: 0; }
     .letter-card h2 { margin: 0 0 20px; color: var(--rose); text-align: center; font-size: 30px; }
-    .letter-card .ask { margin: 24px 0 4px; color: var(--rose-light); text-align: center; font-size: 21px; font-weight: 700; line-height: 1.55; }
+    .letter-card .ask { margin: 24px 0 4px; color: var(--rose-light); text-align: center; font-size: 21px; font-weight: 700; }
     .final-line { margin: 5px 0 8px; color: var(--rose-light); font-size: clamp(25px, 6vw, 37px); transition: opacity .22s ease; }
-    .final-sub { color: #cbb8ca; font: 12px/1.8 var(--sans); letter-spacing: .08em; }
-
+    .micro { margin: 14px auto 20px; color: #bda8b8; font: 11px/1.8 var(--sans); }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
-    button {
+    button.ui-btn {
       display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 9px;
       padding: 14px 25px; border: 1px solid #ffe4ea; border-radius: 999px; color: #381d2a;
       background: linear-gradient(135deg, #ffe0e6, #dc829f);
-      box-shadow: 0 9px 30px #e779a52c, inset 0 1px #fff8;
       cursor: pointer; font: 600 11px var(--sans); letter-spacing: .09em;
-      transition: transform .2s ease, filter .2s ease;
     }
-    button::after { content: "♡"; font-size: 14px; }
-    button.ghost { background: rgb(40 22 39 / 75%); color: var(--rose-light); border-color: rgb(231 200 165 / 35%); box-shadow: none; }
-    button:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    button.ui-btn::after { content: "♡"; font-size: 14px; }
+    button.ghost { background: rgb(40 22 39 / 75%); color: var(--rose-light); border-color: rgb(231 200 165 / 35%); }
     .footer { margin-top: 54px; color: #987e91; text-align: center; font: 8px var(--sans); letter-spacing: .3em; }
 
     .secret-modal[hidden] { display: none; }
     .secret-modal {
-      position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px;
+      position: fixed; inset: 0; z-index: 65; display: grid; place-items: center; padding: 20px;
       background: rgb(11 6 12 / 78%); backdrop-filter: blur(8px);
     }
     .memory-card {
       width: min(100%, 420px); padding: 26px 24px; border-radius: 22px;
       border: 1px solid rgb(231 200 165 / 38%); background: linear-gradient(155deg, #3a2035, #1b101b);
-      text-align: center; animation: appear .35s ease both;
+      text-align: center; animation: smoothIn .45s ease both;
     }
     .memory-tag { color: var(--gold); font: 10px var(--sans); letter-spacing: .24em; text-transform: uppercase; }
     .memory-title { margin: 10px 0 8px; color: var(--rose-light); font-size: 25px; }
@@ -313,25 +246,38 @@
 </head>
 <body>
   <div id="stars" aria-hidden="true"></div>
+  <div class="veil" id="veil" aria-hidden="true"></div>
+  <div class="rain-layer" id="rainLayer" aria-hidden="true"></div>
+
+  <!-- Pembuka Kembang Api Love -->
+  <div class="intro-overlay" id="introOverlay">
+    <canvas id="fireworkCanvas"></canvas>
+    <div class="intro-ui">
+      <div class="eyebrow">25 desember · resmi</div>
+      <h1 class="intro-title">Untuk <em>Vena</em></h1>
+      <p class="intro-sub">Kembang api kecil berbentuk hati sebelum buketnya muncul.</p>
+      <button type="button" class="ui-btn" id="enterBtn">Masuk ke kejutan</button>
+    </div>
+  </div>
+
   <div class="topline">A LITTLE SURPRISE · FOR YOU</div>
   <main>
     <section class="screen" id="flowerScreen">
-      <div class="eyebrow">sebuah kejutan kecil</div>
+      <div class="eyebrow">buket besar di bawah</div>
       <h1>Halo, <em>Vena.</em></h1>
-      <p class="lead">Ada sesuatu yang ingin aku ceritakan ke kamu. Tapi sebelum itu, aku punya sesuatu untukmu.</p>
+      <p class="lead">Banyak jenis bunga yang disusun khusus buat kamu di bagian bawah.</p>
       <div class="date-pill" id="dateBadge">♡ Resmi tanggal 25</div>
+
       <div class="visual">
-        <div class="art-layer" aria-hidden="true">
-          <div class="bouquet-art">
-            <div class="stems"></div><div class="bloom"><i></i></div>
-            <div class="bloom b2"><i></i></div><div class="bloom b3"><i></i></div>
-            <div class="bloom b4"><i></i></div><div class="bloom b5"><i></i></div>
-            <div class="paper"></div><div class="ribbon"></div>
-          </div>
+        <div class="bouquet-stage">
+          <div class="flower-cluster" id="flowerCluster" aria-hidden="true"></div>
+          <div class="bouquet-ribbon" aria-hidden="true"></div>
+          <div class="bouquet-wrap" aria-hidden="true"></div>
         </div>
       </div>
-      <p class="micro">Sedikit bunga, untuk seseorang yang spesial ♡</p>
-      <button type="button" data-next="storyScreen">Aku mau lihat</button>
+
+      <p class="micro">Mawar, lili, tulip, daisy & baby's breath ♡</p>
+      <button type="button" class="ui-btn" data-next="storyScreen">Aku mau lihat</button>
     </section>
 
     <section class="screen" id="storyScreen" hidden>
@@ -342,7 +288,7 @@
         <p>Tapi aku senang bisa kenal kamu. Hal-hal sederhana kadang terasa lebih berarti, dan tanpa sadar, kamu jadi seseorang yang sering muncul di pikiranku.</p>
         <p>Aku nggak mau membuat semuanya terdengar berlebihan. Aku cuma ingin jujur tentang apa yang aku rasakan.</p>
       </div>
-      <button type="button" data-next="letterScreen">Lanjut, ya...</button>
+      <button type="button" class="ui-btn" data-next="letterScreen">Lanjut, ya...</button>
     </section>
 
     <section class="screen" id="letterScreen" hidden>
@@ -352,32 +298,20 @@
         <p>Aku suka sama kamu, aku sayang sama kamu, dan aku juga cinta sama kamu.</p>
         <p>Tapi bukan berarti perasaanku selalu indah, ya. Ada kalanya aku marah, kesal, kecewa, bahkan mungkin benci.</p>
         <p>Aneh, ya? Rasanya seperti gado-gado, banyak rasa yang bercampur jadi satu. Ada manis, pedas, asin, dan sedikit pahit. Tapi justru semuanya saling melengkapi dan membuatnya punya rasa tersendiri.</p>
-        <p>Begitu juga perasaanku. Nggak selalu sempurna dan nggak selalu mudah dijelaskan, tapi semuanya nyata.</p>
-        <p>Aku nggak tahu bagaimana akhirnya nanti. Aku cuma ingin kamu tahu satu hal: aku punya perasaan yang lebih dari sekadar suka sama kamu.</p>
         <p class="ask">Sekarang udah resmi, ya — makasih udah jadi pacarku, Vena ♡</p>
       </div>
-      <button type="button" data-next="heartScreen">Ada satu hal terakhir...</button>
+      <button type="button" class="ui-btn" data-next="heartScreen">Ada satu hal terakhir...</button>
     </section>
 
     <section class="screen" id="heartScreen" hidden>
       <div class="eyebrow">dan satu hal lagi...</div>
       <h2 class="final-line">I love you, Vena.</h2>
-      <p class="lead">Dalam banyak bahasa, dengan satu perasaan yang sama.</p>
-      <div class="visual interactive" id="heartVisual" title="Tap hati ini 5 kali untuk kejutan rahasia">
-        <div class="art-layer heart-art" aria-hidden="true">
-          <div class="heart-ring" id="heartRing"></div>
-          <svg viewBox="0 0 300 280" role="img" aria-label="Hati merah muda bercahaya">
-            <defs><linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb2c8"/><stop offset=".55" stop-color="#f04476"/><stop offset="1" stop-color="#8e153f"/></linearGradient></defs>
-            <path d="M150 258 C125 231 22 157 22 82 C22 5 116 -10 150 58 C184 -10 278 5 278 82 C278 157 175 231 150 258Z" fill="url(#heartGrad)" stroke="#ffc5d5" stroke-width="3"/>
-          </svg>
-          <div class="inside">I LOVE YOU</div>
-        </div>
-        <div class="tap-hint" id="tapHint">Tap hati 5x untuk kartu rahasia (0/5)</div>
-      </div>
-      <p class="final-sub">— dari aku, untukmu, Vena ♡</p>
+      <p class="lead">Pencet hatinya sampai max — nanti dia terbang, nabrak layar, lalu jatuh jadi kenangan.</p>
+      <div class="heart-stage" id="heartStage"></div>
+      <div class="heart-meter" id="heartMeter">Pencetan: 0 / 5 (makin besar)</div>
       <div class="actions">
-        <button type="button" class="ghost" id="openMemoriesBtn">Buka kartu kenangan</button>
-        <button type="button" class="ghost" data-next="flowerScreen">Ulang dari awal</button>
+        <button type="button" class="ui-btn ghost" id="openMemoriesBtn">Buka kartu kenangan</button>
+        <button type="button" class="ui-btn ghost" data-next="flowerScreen">Ulang dari awal</button>
       </div>
     </section>
     <div class="footer">MADE WITH CARE · 25 DESEMBER</div>
@@ -390,59 +324,201 @@
       <p class="memory-text" id="memoryText">Dari obrolan receh yang nggak pernah kehabisan topik sampai akhirnya kita resmi di tanggal 25.</p>
       <div class="memory-dots" id="memoryDots" aria-hidden="true"></div>
       <div class="actions">
-        <button type="button" id="nextMemoryBtn">Kartu berikutnya</button>
-        <button type="button" class="ghost" id="closeModalBtn">Tutup</button>
+        <button type="button" class="ui-btn" id="nextMemoryBtn">Kartu berikutnya</button>
+        <button type="button" class="ui-btn ghost" id="closeModalBtn">Tutup</button>
       </div>
     </div>
   </div>
 
   <script>
+    // Bintang latar
     const starLayer = document.getElementById("stars");
     for (let i = 0; i < 34; i++) {
-      const star = document.createElement("span");
-      star.className = "star";
-      star.textContent = ["✦", "·", "♡"][i % 3];
-      star.style.left = `${Math.random() * 100}%`;
-      star.style.fontSize = `${8 + Math.random() * 12}px`;
-      star.style.animationDuration = `${9 + Math.random() * 12}s`;
-      star.style.animationDelay = `${-Math.random() * 18}s`;
-      star.style.setProperty("--shift", `${Math.random() * 130 - 65}px`);
-      starLayer.appendChild(star);
+      const s = document.createElement("span");
+      s.className = "star";
+      s.textContent = ["✦", "·", "♡"][i % 3];
+      s.style.left = `${Math.random() * 100}%`;
+      s.style.fontSize = `${8 + Math.random() * 12}px`;
+      s.style.animationDuration = `${9 + Math.random() * 12}s`;
+      s.style.animationDelay = `${-Math.random() * 18}s`;
+      s.style.setProperty("--shift", `${Math.random() * 130 - 65}px`);
+      starLayer.appendChild(s);
     }
 
+    // Badge tanggal 25
     const dateBadge = document.getElementById("dateBadge");
     const now = new Date();
-    const target25 = new Date(now.getFullYear(), 11, 25);
-    if (now > target25) target25.setFullYear(now.getFullYear() + 1);
-    const diffDays = Math.ceil((target25 - now) / (1000 * 60 * 60 * 24));
+    const t25 = new Date(now.getFullYear(), 11, 25);
+    if (now > t25) t25.setFullYear(now.getFullYear() + 1);
+    const diffDays = Math.ceil((t25 - now) / 86400000);
     dateBadge.textContent = diffDays === 0 ? "♡ Hari ini 25 Desember — resmi jadian!" : `♡ Resmi tanggal 25 · ${diffDays} hari menuju 25 Des`;
 
-    function spawnHeartBurst(x, y, count = 10) {
-      for (let i = 0; i < count; i++) {
-        const h = document.createElement("span");
-        h.textContent = i % 3 === 0 ? "✦" : "♡";
-        h.style.cssText = `position:fixed;left:${x}px;top:${y}px;pointer-events:none;z-index:50;color:#ffd8e2;font-size:${12 + Math.random() * 12}px;transition:transform .9s ease-out,opacity .9s ease-out;`;
-        document.body.appendChild(h);
-        requestAnimationFrame(() => {
-          h.style.transform = `translate(${(Math.random() - 0.5) * 170}px,${-60 - Math.random() * 110}px) scale(1.25)`;
-          h.style.opacity = "0";
+    // Kembang api berbentuk love di pembuka
+    const fwCanvas = document.getElementById("fireworkCanvas");
+    const ctx = fwCanvas.getContext("2d");
+    let particles = [], fwRunning = true;
+    function resizeFw() { fwCanvas.width = innerWidth; fwCanvas.height = innerHeight; }
+    resizeFw(); addEventListener("resize", resizeFw);
+
+    function spawnHeartFirework(cx, cy, scale = 8.5) {
+      const colors = ["#ffd8e2", "#ff7ea8", "#e7c8a5", "#ff4d88"];
+      for (let i = 0; i < 64; i++) {
+        const t = (i / 64) * Math.PI * 2;
+        const tx = 16 * Math.pow(Math.sin(t), 3);
+        const ty = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        particles.push({
+          x: cx, y: cy,
+          vx: tx * scale * 0.065, vy: ty * scale * 0.065,
+          life: 1, color: colors[i % colors.length]
         });
-        setTimeout(() => h.remove(), 950);
+      }
+    }
+    spawnHeartFirework(innerWidth * 0.5, innerHeight * 0.36, 11);
+    const fwTimer = setInterval(() => {
+      if (!fwRunning) return;
+      spawnHeartFirework(innerWidth * (0.25 + Math.random() * 0.5), innerHeight * (0.2 + Math.random() * 0.35), 7.5);
+    }, 1500);
+
+    (function loopFw() {
+      if (!fwRunning) return;
+      ctx.fillStyle = "rgba(18, 9, 18, 0.22)";
+      ctx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+      particles = particles.filter((p) => p.life > 0.02);
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy = p.vy * 0.96 + 0.06; p.life *= 0.965;
+        ctx.globalAlpha = p.life; ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.7, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(loopFw);
+    })();
+
+    // Buket besar banyak varian di bawah
+    const cluster = document.getElementById("flowerCluster");
+    const bouquetSpec = [
+      ["leaf-f", 22, 68, -38], ["leaf-f", 36, 63, -22], ["leaf-f", 64, 63, 22], ["leaf-f", 78, 68, 38],
+      ["rose-f", 50, 56, 0], ["rose-f", 34, 60, -14], ["rose-f", 66, 60, 14], ["rose-f", 42, 46, -8], ["rose-f", 58, 46, 8],
+      ["lily-f", 24, 52, -32], ["lily-f", 76, 52, 32], ["lily-f", 50, 38, 0],
+      ["tulip-f", 17, 62, -40], ["tulip-f", 83, 62, 40], ["tulip-f", 29, 41, -20], ["tulip-f", 71, 41, 20],
+      ["daisy-f", 14, 48, -10], ["daisy-f", 86, 48, 10], ["daisy-f", 39, 34, 8], ["daisy-f", 61, 34, -8],
+      ["baby-f", 21, 36, 0], ["baby-f", 79, 36, 0], ["baby-f", 50, 26, 0], ["baby-f", 34, 71, 0], ["baby-f", 66, 71, 0]
+    ];
+    bouquetSpec.forEach(([cls, x, y, rot], idx) => {
+      const el = document.createElement("div");
+      el.className = `f-item ${cls}`;
+      el.style.left = `${x}%`; el.style.top = `${y}%`;
+      el.style.transform = `translate(-50%, -50%) rotate(${rot}deg)`;
+      el.style.animationDelay = `${(idx % 6) * 0.35}s`;
+      cluster.appendChild(el);
+    });
+
+    // Transisi halus antar layar
+    const veil = document.getElementById("veil");
+    function switchScreen(nextId) {
+      const current = document.querySelector(".screen:not([hidden])");
+      const next = document.getElementById(nextId);
+      if (!next || current === next) return;
+      veil.classList.add("active");
+      setTimeout(() => {
+        if (current) current.hidden = true;
+        next.hidden = false;
+        next.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (nextId === "heartScreen") mountBalloonHeart();
+        else removeBalloonHeart();
+        requestAnimationFrame(() => veil.classList.remove("active"));
+      }, 260);
+    }
+
+    document.getElementById("enterBtn").addEventListener("click", () => {
+      fwRunning = false; clearInterval(fwTimer);
+      document.getElementById("introOverlay").classList.add("hide");
+      setTimeout(() => document.getElementById("introOverlay").remove(), 900);
+    });
+    document.querySelectorAll("[data-next]").forEach((btn) => {
+      btn.addEventListener("click", () => switchScreen(btn.dataset.next));
+    });
+
+    // Hati balon: makin dipencet makin besar -> terbang & nabrak layar -> jatuh -> kenangan
+    const heartStage = document.getElementById("heartStage");
+    const heartMeter = document.getElementById("heartMeter");
+    const rainLayer = document.getElementById("rainLayer");
+    let tapMax = 5, taps = 0, balloonEl = null, rafId = null;
+
+    function removeBalloonHeart() {
+      cancelAnimationFrame(rafId);
+      if (balloonEl) { balloonEl.remove(); balloonEl = null; }
+    }
+
+    function startHeartRain() {
+      for (let i = 0; i < 42; i++) {
+        const h = document.createElement("span");
+        h.className = "rain-heart";
+        h.textContent = i % 4 === 0 ? "✦" : "♡";
+        h.style.left = `${Math.random() * 100}%`;
+        h.style.fontSize = `${14 + Math.random() * 18}px`;
+        h.style.setProperty("--driftX", `${(Math.random() - 0.5) * 90}px`);
+        h.style.animationDuration = `${2.6 + Math.random() * 2.4}s`;
+        h.style.animationDelay = `${Math.random() * 1.1}s`;
+        rainLayer.appendChild(h);
+        setTimeout(() => h.remove(), 5500);
       }
     }
 
-    document.querySelectorAll("[data-next]").forEach((button) => {
-      button.addEventListener("click", (e) => {
-        spawnHeartBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 10);
-        const current = button.closest(".screen");
-        const next = document.getElementById(button.dataset.next);
-        if (!current || !next) return;
-        current.hidden = true;
-        next.hidden = false;
-        next.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    });
+    function launchBalloon(btn) {
+      btn.classList.add("launched");
+      let x = innerWidth * 0.5 - 78, y = innerHeight * 0.5 - 73;
+      let vx = (Math.random() > 0.5 ? 1 : -1) * 7.5, vy = -6.8;
+      let scale = 1.9, bounces = 0;
 
+      function step() {
+        x += vx; y += vy;
+        const r = 78 * scale;
+        if (x < r * 0.35 || x > innerWidth - r * 0.65) { vx *= -1; bounces++; }
+        if (y < r * 0.35 || y > innerHeight - r * 0.65) { vy *= -1; bounces++; }
+        scale = Math.min(7.5, scale + 0.085);
+        btn.style.left = `${x}px`; btn.style.top = `${y}px`;
+        btn.style.transform = `scale(${scale})`;
+        if (bounces < 6 && scale < 6.4) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          btn.style.opacity = "0";
+          btn.style.transition = "opacity .7s ease";
+          startHeartRain();
+          setTimeout(() => { removeBalloonHeart(); openModal(); }, 950);
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    }
+
+    function mountBalloonHeart() {
+      removeBalloonHeart();
+      taps = 0;
+      heartMeter.textContent = `Pencetan: 0 / ${tapMax} (makin besar)`;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "balloon-heart";
+      btn.style.setProperty("--s", "1");
+      btn.innerHTML = `
+        <svg viewBox="0 0 300 280" aria-hidden="true">
+          <defs><linearGradient id="bGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb2c8"/><stop offset=".55" stop-color="#f04476"/><stop offset="1" stop-color="#8e153f"/></linearGradient></defs>
+          <path d="M150 258 C125 231 22 157 22 82 C22 5 116 -10 150 58 C184 -10 278 5 278 82 C278 157 175 231 150 258Z" fill="url(#bGrad)" stroke="#ffc5d5" stroke-width="3"/>
+        </svg>
+        <span class="balloon-label">PENCET</span>`;
+      btn.addEventListener("click", () => {
+        taps += 1;
+        const nextScale = 1 + taps * 0.22;
+        btn.style.setProperty("--s", String(nextScale));
+        heartMeter.textContent = `Pencetan: ${taps} / ${tapMax} (makin besar)`;
+        if (taps >= tapMax) {
+          heartMeter.textContent = "MAX! Terbang menabrak layar...";
+          launchBalloon(btn);
+        }
+      });
+      document.body.appendChild(btn);
+      balloonEl = btn;
+    }
+
+    // Rotasi multi-bahasa
     const phrases = ["I love you, Vena.", "Aku cinta kamu, Vena.", "Saranghae, Vena.", "Je t'aime, Vena.", "Aishiteru, Vena."];
     let pIdx = 0;
     const finalLine = document.querySelector(".final-line");
@@ -453,37 +529,22 @@
       setTimeout(() => { finalLine.textContent = phrases[pIdx]; finalLine.style.opacity = "1"; }, 220);
     }, 2600);
 
+    // Kartu kenangan
     const memories = [
       { tag: "Awal Cerita", title: "Obrolan yang Nggak Pernah Bosen", text: "Dari hal-hal kecil yang kelihatan biasa, pelan-pelan kamu jadi orang yang paling sering kepikiran." },
       { tag: "Tanggal 25", title: "Resmi Jadi Milikku", text: "Nggak harus sempurna kayak film—yang penting jujur, saling jaga, dan tetap milih satu sama lain." },
       { tag: "Catatan Rahasia", title: "Untuk Hari-Hari Ke Depan", text: "Kalau suatu saat kita lagi beda pendapat, inget lagi surat ini: rasanya tetap manis kok, Vena ♡" }
     ];
-    let mIdx = 0, tapCount = 0;
+    let mIdx = 0;
     const modal = document.getElementById("secretModal");
-    const memoryTag = document.getElementById("memoryTag");
-    const memoryTitle = document.getElementById("memoryTitle");
-    const memoryText = document.getElementById("memoryText");
-    const memoryDots = document.getElementById("memoryDots");
-    const tapHint = document.getElementById("tapHint");
-
     function renderMemory() {
       const item = memories[mIdx];
-      memoryTag.textContent = `Kartu Kenangan ${mIdx + 1} / ${memories.length} · ${item.tag}`;
-      memoryTitle.textContent = item.title;
-      memoryText.textContent = item.text;
-      memoryDots.innerHTML = memories.map((_, i) => `<span class="${i === mIdx ? "active" : ""}"></span>`).join("");
+      document.getElementById("memoryTag").textContent = `Kartu Kenangan ${mIdx + 1} / ${memories.length} · ${item.tag}`;
+      document.getElementById("memoryTitle").textContent = item.title;
+      document.getElementById("memoryText").textContent = item.text;
+      document.getElementById("memoryDots").innerHTML = memories.map((_, i) => `<span class="${i === mIdx ? "active" : ""}"></span>`).join("");
     }
     function openModal() { renderMemory(); modal.hidden = false; }
-
-    document.getElementById("heartVisual").addEventListener("click", (e) => {
-      const ring = document.getElementById("heartRing");
-      ring.classList.remove("burst"); void ring.offsetWidth; ring.classList.add("burst");
-      tapCount += 1;
-      spawnHeartBurst(e.clientX, e.clientY, 12);
-      if (tapCount < 5) tapHint.textContent = `Tap hati 5x untuk kartu rahasia (${tapCount}/5)`;
-      else { tapCount = 0; tapHint.textContent = "Kejutan terbuka! Tap lagi kapan aja ♡"; spawnHeartBurst(e.clientX, e.clientY, 24); openModal(); }
-    });
-
     document.getElementById("openMemoriesBtn").addEventListener("click", openModal);
     document.getElementById("nextMemoryBtn").addEventListener("click", () => { mIdx = (mIdx + 1) % memories.length; renderMemory(); });
     document.getElementById("closeModalBtn").addEventListener("click", () => { modal.hidden = true; });
