@@ -119,13 +119,27 @@
       letter-spacing: .025em;
     }
 
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 7px 14px;
+      border: 1px solid rgb(231 200 165 / 28%);
+      border-radius: 999px;
+      background: rgb(40 22 39 / 68%);
+      color: var(--rose-light);
+      font: 11px var(--sans);
+      letter-spacing: .06em;
+    }
+
     .visual {
       position: relative;
       width: min(100%, 410px);
       aspect-ratio: 9 / 14.5;
       max-height: 72svh;
       min-height: 360px;
-      margin: 30px auto 16px;
+      margin: 26px auto 16px;
       overflow: hidden;
       border: 1px solid rgb(255 220 230 / 22%);
       border-radius: 210px 210px 25px 25px;
@@ -141,16 +155,15 @@
       content: "";
       pointer-events: none;
     }
-    .visual video { display: block; width: 100%; height: 100%; object-fit: cover; background: transparent; }
-    .video-fallback {
+    .visual.interactive { cursor: pointer; }
+    .art-layer {
       position: absolute;
       inset: 0;
       display: grid;
       place-items: center;
       background: radial-gradient(ellipse at 50% 44%, #563044, #241421 63%, #130c15);
     }
-    .video-fallback.off { display: none; }
-    .bouquet-fallback {
+    .bouquet-art {
       position: relative;
       width: 78%;
       height: 72%;
@@ -217,7 +230,7 @@
       border: 7px solid #e98eaa;
       border-radius: 50%;
     }
-    .heart-fallback svg {
+    .heart-art svg {
       width: 78%;
       max-height: 78%;
       filter: drop-shadow(0 0 25px #fa426d88);
@@ -230,7 +243,7 @@
       36% { transform: scale(1.025); }
       50% { transform: scale(1); }
     }
-    .heart-fallback .inside {
+    .heart-art .inside {
       position: absolute;
       top: 48%;
       left: 50%;
@@ -239,6 +252,21 @@
       font: 700 clamp(12px, 3vw, 18px) var(--sans);
       letter-spacing: 2px;
       text-shadow: 0 0 12px #fff;
+      white-space: nowrap;
+    }
+    .tap-hint {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgb(23 13 22 / 78%);
+      border: 1px solid rgb(255 216 226 / 35%);
+      color: var(--rose-light);
+      font: 10px var(--sans);
+      letter-spacing: .08em;
       white-space: nowrap;
     }
     .micro { margin: 14px auto 23px; color: #bda8b8; font: 11px/1.8 var(--sans); letter-spacing: .055em; }
@@ -258,10 +286,10 @@
     .letter-card { background: linear-gradient(145deg, rgb(58 33 51 / 95%), rgb(26 16 27 / 98%)); }
     .letter-card h2 { margin: 0 0 20px; color: var(--rose); text-align: center; font-size: 30px; }
     .letter-card .ask { margin: 24px 0 4px; color: var(--rose-light); text-align: center; font-size: 21px; font-weight: 700; line-height: 1.55; }
-    .signature { margin-top: 22px !important; color: var(--gold) !important; text-align: right; }
-    .final-line { margin: 5px 0 8px; color: var(--rose-light); font-size: clamp(25px, 6vw, 37px); }
+    .final-line { margin: 5px 0 8px; color: var(--rose-light); font-size: clamp(25px, 6vw, 37px); transition: opacity .22s ease; }
     .final-sub { color: #cbb8ca; font: 12px/1.8 var(--sans); letter-spacing: .08em; }
 
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
     button {
       display: inline-flex;
       min-height: 50px;
@@ -280,10 +308,44 @@
       transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
     }
     button::after { content: "♡"; font-size: 14px; }
+    button.ghost {
+      background: rgb(40 22 39 / 75%);
+      color: var(--rose-light);
+      border-color: rgb(231 200 165 / 35%);
+      box-shadow: none;
+    }
     button:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 13px 36px #e779a544; }
     button:active { transform: scale(.98); }
     button:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
     .footer { margin-top: 54px; color: #987e91; text-align: center; font: 8px var(--sans); letter-spacing: .3em; }
+
+    .secret-modal[hidden] { display: none; }
+    .secret-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgb(11 6 12 / 78%);
+      backdrop-filter: blur(8px);
+    }
+    .memory-card {
+      width: min(100%, 420px);
+      padding: 26px 24px;
+      border-radius: 22px;
+      border: 1px solid rgb(231 200 165 / 38%);
+      background: linear-gradient(155deg, #3a2035, #1b101b);
+      box-shadow: 0 24px 70px #000b;
+      text-align: center;
+      animation: appear .35s ease both;
+    }
+    .memory-tag { color: var(--gold); font: 10px var(--sans); letter-spacing: .24em; text-transform: uppercase; }
+    .memory-title { margin: 10px 0 8px; color: var(--rose-light); font-size: 25px; }
+    .memory-text { margin: 0 0 18px; color: #eee0e7; font: 14px/1.8 var(--sans); }
+    .memory-dots { display: flex; justify-content: center; gap: 7px; margin-bottom: 16px; }
+    .memory-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgb(255 216 226 / 28%); }
+    .memory-dots span.active { background: var(--rose-light); transform: scale(1.2); }
 
     @media (max-width: 420px) {
       body::before { inset: 7px; border-radius: 17px; }
@@ -305,12 +367,10 @@
       <div class="eyebrow">sebuah kejutan kecil</div>
       <h1>Halo, <em>Vena.</em></h1>
       <p class="lead">Ada sesuatu yang ingin aku ceritakan ke kamu. Tapi sebelum itu, aku punya sesuatu untukmu.</p>
+      <div class="date-pill" id="dateBadge">♡ Resmi sejak tanggal 25</div>
       <div class="visual">
-        <video id="flowerVideo" autoplay muted loop playsinline preload="metadata">
-          <source src="assets/lily_bouquet_vena.mp4" type="video/mp4">
-        </video>
-        <div class="video-fallback" id="flowerFallback" aria-hidden="true">
-          <div class="bouquet-fallback">
+        <div class="art-layer" aria-hidden="true">
+          <div class="bouquet-art">
             <div class="stems"></div><div class="bloom"><i></i></div>
             <div class="bloom b2"><i></i></div><div class="bloom b3"><i></i></div>
             <div class="bloom b4"><i></i></div><div class="bloom b5"><i></i></div>
@@ -342,9 +402,9 @@
         <p>Aneh, ya? Rasanya seperti gado-gado, banyak rasa yang bercampur jadi satu. Ada manis, pedas, asin, dan sedikit pahit. Tapi justru semuanya saling melengkapi dan membuatnya punya rasa tersendiri.</p>
         <p>Begitu juga perasaanku. Nggak selalu sempurna dan nggak selalu mudah dijelaskan, tapi semuanya nyata.</p>
         <p>Aku nggak tahu bagaimana akhirnya nanti. Aku cuma ingin kamu tahu satu hal: aku punya perasaan yang lebih dari sekadar suka sama kamu.</p>
-        <p class="ask">Vena, mau nggak jadi pacarku? ♡</p>
+        <p class="ask">Sekarang udah resmi, ya — makasih udah jadi pacarku, Vena ♡</p>
       </div>
-      <p class="micro">Aneh ya, padahal kita udah janjian tanggal 25, hehe... berarti udah resmi, ya? :)</p>
+      <p class="micro">Tanggal 25 kita jadian, dan ini baru awalnya :)</p>
       <button type="button" data-next="heartScreen">Ada satu hal terakhir...</button>
     </section>
 
@@ -352,22 +412,37 @@
       <div class="eyebrow">dan satu hal lagi...</div>
       <h2 class="final-line">I love you, Vena.</h2>
       <p class="lead">Dalam banyak bahasa, dengan satu perasaan yang sama.</p>
-      <div class="visual">
-        <video id="heartVideo" muted loop playsinline preload="metadata">
-          <source src="assets/love_heart_vena.mp4" type="video/mp4">
-        </video>
-        <div class="video-fallback heart-fallback" id="heartFallback" aria-hidden="true">
+      <div class="visual interactive" id="heartVisual" title="Tap hati ini 5 kali untuk kejutan rahasia">
+        <div class="art-layer heart-art" aria-hidden="true">
           <svg viewBox="0 0 300 280" role="img" aria-label="Hati merah muda bercahaya">
             <defs><linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb2c8"/><stop offset=".55" stop-color="#f04476"/><stop offset="1" stop-color="#8e153f"/></linearGradient></defs>
             <path d="M150 258 C125 231 22 157 22 82 C22 5 116 -10 150 58 C184 -10 278 5 278 82 C278 157 175 231 150 258Z" fill="url(#heartGrad)" stroke="#ffc5d5" stroke-width="3"/>
           </svg>
           <div class="inside">I LOVE YOU</div>
         </div>
+        <div class="tap-hint" id="tapHint">Tap hati 5x untuk kartu rahasia (0/5)</div>
       </div>
       <p class="final-sub">— dari aku, untukmu, Vena ♡</p>
+      <div class="actions">
+        <button type="button" class="ghost" id="openMemoriesBtn">Buka kartu kenangan</button>
+        <button type="button" class="ghost" data-next="flowerScreen">Ulang dari awal</button>
+      </div>
     </section>
     <div class="footer">MADE WITH CARE · 25 DESEMBER</div>
   </main>
+
+  <div class="secret-modal" id="secretModal" hidden role="dialog" aria-modal="true" aria-labelledby="memoryTitle">
+    <div class="memory-card">
+      <div class="memory-tag" id="memoryTag">Kartu Kenangan 1 / 3</div>
+      <h3 class="memory-title" id="memoryTitle">Awal Cerita</h3>
+      <p class="memory-text" id="memoryText">Dari obrolan receh yang nggak pernah kehabisan topik sampai akhirnya kita resmi di tanggal 25.</p>
+      <div class="memory-dots" id="memoryDots" aria-hidden="true"></div>
+      <div class="actions">
+        <button type="button" id="nextMemoryBtn">Kartu berikutnya</button>
+        <button type="button" class="ghost" id="closeModalBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const starLayer = document.getElementById("stars");
@@ -383,35 +458,114 @@
       starLayer.appendChild(star);
     }
 
-    function setupVideo(videoId, fallbackId) {
-      const video = document.getElementById(videoId);
-      const fallback = document.getElementById(fallbackId);
-      const showFallback = () => {
-        video.style.display = "none";
-        fallback.classList.remove("off");
-      };
-      video.addEventListener("error", showFallback);
-      video.addEventListener("loadeddata", () => fallback.classList.add("off"), { once: true });
-      return { video };
+    const dateBadge = document.getElementById("dateBadge");
+    const now = new Date();
+    const target25 = new Date(now.getFullYear(), 11, 25);
+    if (now > target25) target25.setFullYear(now.getFullYear() + 1);
+    const diffDays = Math.ceil((target25 - now) / (1000 * 60 * 60 * 24));
+    dateBadge.textContent = diffDays === 0
+      ? "♡ Hari ini 25 Desember — resmi jadian!"
+      : `♡ Resmi tanggal 25 · ${diffDays} hari menuju 25 Des`;
+
+    function spawnHeartBurst(x, y, count = 10) {
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement("span");
+        h.textContent = i % 3 === 0 ? "✦" : "♡";
+        h.style.cssText = `
+          position:fixed; left:${x}px; top:${y}px; pointer-events:none; z-index:50;
+          color:#ffd8e2; font-size:${12 + Math.random() * 12}px;
+          transition:transform .9s ease-out, opacity .9s ease-out;
+        `;
+        document.body.appendChild(h);
+        requestAnimationFrame(() => {
+          const dx = (Math.random() - 0.5) * 170;
+          const dy = -60 - Math.random() * 110;
+          h.style.transform = `translate(${dx}px, ${dy}px) scale(1.25)`;
+          h.style.opacity = "0";
+        });
+        setTimeout(() => h.remove(), 950);
+      }
     }
 
-    const flower = setupVideo("flowerVideo", "flowerFallback");
-    setupVideo("heartVideo", "heartFallback");
     document.querySelectorAll("[data-next]").forEach((button) => {
-      button.addEventListener("click", () => {
+      button.addEventListener("click", (e) => {
+        spawnHeartBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 10);
         const current = button.closest(".screen");
         const next = document.getElementById(button.dataset.next);
         if (!current || !next) return;
-        const video = current.querySelector("video");
-        if (video) video.pause();
         current.hidden = true;
         next.hidden = false;
         next.scrollIntoView({ behavior: "smooth", block: "start" });
-        const nextVideo = next.querySelector("video");
-        if (nextVideo) nextVideo.play().catch(() => {});
       });
     });
-    flower.video.play().catch(() => {});
+
+    const phrases = [
+      "I love you, Vena.",
+      "Aku cinta kamu, Vena.",
+      "Saranghae, Vena.",
+      "Je t'aime, Vena.",
+      "Aishiteru, Vena."
+    ];
+    let pIdx = 0;
+    const finalLine = document.querySelector(".final-line");
+    setInterval(() => {
+      if (!finalLine || document.getElementById("heartScreen").hidden) return;
+      pIdx = (pIdx + 1) % phrases.length;
+      finalLine.style.opacity = "0";
+      setTimeout(() => {
+        finalLine.textContent = phrases[pIdx];
+        finalLine.style.opacity = "1";
+      }, 220);
+    }, 2600);
+
+    const memories = [
+      { tag: "Awal Cerita", title: "Obrolan yang Nggak Pernah Bosen", text: "Dari hal-hal kecil yang kelihatan biasa, pelan-pelan kamu jadi orang yang paling sering kepikiran." },
+      { tag: "Tanggal 25", title: "Resmi Jadi Milikku", text: "Nggak harus sempurna kayak film—yang penting jujur, saling jaga, dan tetap milih satu sama lain." },
+      { tag: "Catatan Rahasia", title: "Untuk Hari-Hari Ke Depan", text: "Kalau suatu saat kita lagi beda pendapat, inget lagi surat ini: rasanya tetap manis kok, Vena ♡" }
+    ];
+    let mIdx = 0;
+    let tapCount = 0;
+
+    const modal = document.getElementById("secretModal");
+    const memoryTag = document.getElementById("memoryTag");
+    const memoryTitle = document.getElementById("memoryTitle");
+    const memoryText = document.getElementById("memoryText");
+    const memoryDots = document.getElementById("memoryDots");
+    const tapHint = document.getElementById("tapHint");
+
+    function renderMemory() {
+      const item = memories[mIdx];
+      memoryTag.textContent = `Kartu Kenangan ${mIdx + 1} / ${memories.length} · ${item.tag}`;
+      memoryTitle.textContent = item.title;
+      memoryText.textContent = item.text;
+      memoryDots.innerHTML = memories.map((_, i) => `<span class="${i === mIdx ? "active" : ""}"></span>`).join("");
+    }
+
+    function openModal() {
+      renderMemory();
+      modal.hidden = false;
+    }
+
+    document.getElementById("heartVisual").addEventListener("click", (e) => {
+      tapCount += 1;
+      spawnHeartBurst(e.clientX, e.clientY, 12);
+      if (tapCount < 5) {
+        tapHint.textContent = `Tap hati 5x untuk kartu rahasia (${tapCount}/5)`;
+      } else {
+        tapCount = 0;
+        tapHint.textContent = "Kejutan terbuka! Tap lagi kapan aja ♡";
+        spawnHeartBurst(e.clientX, e.clientY, 24);
+        openModal();
+      }
+    });
+
+    document.getElementById("openMemoriesBtn").addEventListener("click", openModal);
+    document.getElementById("nextMemoryBtn").addEventListener("click", () => {
+      mIdx = (mIdx + 1) % memories.length;
+      renderMemory();
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", () => { modal.hidden = true; });
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.hidden = true; });
   </script>
 </body>
 </html>
