@@ -157,133 +157,123 @@
     }
     .visual.interactive { cursor: pointer; }
     .art-layer {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      width: 100%;
+      height: 100%;
       display: grid;
       place-items: center;
       background: radial-gradient(ellipse at 50% 44%, #563044, #241421 63%, #130c15);
     }
+
+    /* Animasi Bunga */
     .bouquet-art {
       position: relative;
       width: 78%;
       height: 72%;
+      transform-origin: 50% 92%;
       filter: drop-shadow(0 16px 24px #0009);
-      animation: float 4.8s ease-in-out infinite;
+      animation: bouquetSway 4.2s ease-in-out infinite;
     }
-    @keyframes float {
-      0%, 100% { transform: translateY(2px) rotate(-1deg); }
-      50% { transform: translateY(-9px) rotate(1deg); }
+    @keyframes bouquetSway {
+      0%, 100% { transform: rotate(-2.5deg) translateY(2px); }
+      50% { transform: rotate(2.5deg) translateY(-8px); }
     }
     .stems {
-      position: absolute;
-      top: 38%;
-      left: 50%;
-      width: 5px;
-      height: 43%;
-      transform-origin: top;
+      position: absolute; top: 38%; left: 50%; width: 5px; height: 43%;
       border-radius: 8px;
       background: linear-gradient(90deg, #23432e, #8baa6b, #1c3828);
       box-shadow: -42px 18px 0 -1px #547b4b, 42px 18px 0 -1px #547b4b;
     }
-    .bloom { position: absolute; top: 19%; left: 50%; width: 58px; height: 68px; transform: translateX(-50%); }
+    .bloom {
+      position: absolute; top: 19%; left: 50%; width: 58px; height: 68px;
+      transform: translateX(-50%);
+      animation: bloomPulse 3.2s ease-in-out infinite;
+    }
     .bloom::before, .bloom::after {
-      position: absolute;
-      inset: 0;
-      border-radius: 80% 80% 45% 45%;
+      position: absolute; inset: 0; border-radius: 80% 80% 45% 45%;
       background: linear-gradient(145deg, #ffe2e8, #e9789b 65%, #a93863);
-      box-shadow: 0 0 20px #f28eb255;
-      content: "";
+      box-shadow: 0 0 20px #f28eb255; content: "";
     }
     .bloom::after { transform: rotate(55deg) scale(.82); background: linear-gradient(145deg, #ffd5df, #d95e88); }
     .bloom i {
-      position: absolute;
-      z-index: 2;
-      top: 17px;
-      left: 17px;
-      width: 28px;
-      height: 45px;
-      transform: rotate(-18deg);
-      border-radius: 80%;
+      position: absolute; z-index: 2; top: 17px; left: 17px; width: 28px; height: 45px;
+      transform: rotate(-18deg); border-radius: 80%;
       background: linear-gradient(145deg, #fff0f2, #e75f8c);
     }
-    .bloom.b2 { top: 29%; left: 25%; transform: translateX(-50%) scale(.75) rotate(-22deg); }
-    .bloom.b3 { top: 28%; left: 75%; transform: translateX(-50%) scale(.8) rotate(20deg); }
-    .bloom.b4 { top: 13%; left: 37%; transform: translateX(-50%) scale(.7) rotate(-12deg); }
-    .bloom.b5 { top: 13%; left: 65%; transform: translateX(-50%) scale(.72) rotate(12deg); }
+    .bloom.b2 { top: 29%; left: 25%; transform: translateX(-50%) scale(.75) rotate(-22deg); animation-delay: .4s; }
+    .bloom.b3 { top: 28%; left: 75%; transform: translateX(-50%) scale(.8) rotate(20deg); animation-delay: .8s; }
+    .bloom.b4 { top: 13%; left: 37%; transform: translateX(-50%) scale(.7) rotate(-12deg); animation-delay: 1.2s; }
+    .bloom.b5 { top: 13%; left: 65%; transform: translateX(-50%) scale(.72) rotate(12deg); animation-delay: 1.6s; }
+    @keyframes bloomPulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.18) drop-shadow(0 0 12px #ff9fbe88); }
+    }
     .paper {
-      position: absolute;
-      bottom: 10%;
-      left: 50%;
-      width: 65%;
-      height: 31%;
-      transform: translateX(-50%);
+      position: absolute; bottom: 10%; left: 50%; width: 65%; height: 31%; transform: translateX(-50%);
       clip-path: polygon(7% 0, 93% 0, 67% 100%, 33% 100%);
       background: repeating-linear-gradient(105deg, #8f6b56 0 7px, #d4b18e 7px 13px, #b28b69 13px 17px);
     }
     .ribbon {
-      position: absolute;
-      bottom: 22%;
-      left: 50%;
-      width: 68px;
-      height: 28px;
-      transform: translateX(-50%);
-      border: 7px solid #e98eaa;
-      border-radius: 50%;
+      position: absolute; bottom: 22%; left: 50%; width: 68px; height: 28px; transform: translateX(-50%);
+      border: 7px solid #e98eaa; border-radius: 50%;
+    }
+
+    /* Animasi Hati */
+    .heart-art::before {
+      content: ""; position: absolute; width: 210px; height: 210px; border-radius: 50%;
+      background: radial-gradient(circle, #ff6b9d55 0%, transparent 70%);
+      animation: haloPulse 2s ease-in-out infinite; pointer-events: none;
     }
     .heart-art svg {
-      width: 78%;
-      max-height: 78%;
-      filter: drop-shadow(0 0 25px #fa426d88);
-      animation: heartbeat 2s ease-in-out infinite;
-    }
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      12% { transform: scale(1.045); }
-      24% { transform: scale(1); }
-      36% { transform: scale(1.025); }
-      50% { transform: scale(1); }
+      position: relative; z-index: 1; width: 78%; max-height: 78%;
+      animation: heartBeat2x 1.45s ease-in-out infinite;
     }
     .heart-art .inside {
-      position: absolute;
-      top: 48%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      color: #fff0f5;
-      font: 700 clamp(12px, 3vw, 18px) var(--sans);
-      letter-spacing: 2px;
-      text-shadow: 0 0 12px #fff;
-      white-space: nowrap;
+      position: absolute; z-index: 2; top: 48%; left: 50%; transform: translate(-50%, -50%);
+      color: #fff0f5; font: 700 clamp(12px, 3vw, 18px) var(--sans); letter-spacing: 2px;
+      white-space: nowrap; animation: textGlow 2.2s ease-in-out infinite;
     }
+    .heart-ring {
+      position: absolute; z-index: 1; width: 170px; height: 170px;
+      border: 2px solid #ffc5d5aa; border-radius: 50%; opacity: 0; pointer-events: none;
+    }
+    .heart-ring.burst { animation: ringExpand .85s ease-out forwards; }
+    @keyframes heartBeat2x {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px #fa426d88); }
+      14% { transform: scale(1.12); filter: drop-shadow(0 0 32px #ff7aa6cc); }
+      28% { transform: scale(.98); }
+      42% { transform: scale(1.07); filter: drop-shadow(0 0 26px #fa426daa); }
+      70% { transform: scale(1); }
+    }
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(.85); opacity: .45; }
+      50% { transform: scale(1.22); opacity: .9; }
+    }
+    @keyframes ringExpand {
+      0% { transform: scale(.65); opacity: .9; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    @keyframes textGlow {
+      0%, 100% { opacity: .88; text-shadow: 0 0 10px #fff; }
+      50% { opacity: 1; text-shadow: 0 0 22px #ffd8e2, 0 0 8px #fff; }
+    }
+
     .tap-hint {
-      position: absolute;
-      z-index: 3;
-      left: 50%;
-      bottom: 18px;
-      transform: translateX(-50%);
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgb(23 13 22 / 78%);
-      border: 1px solid rgb(255 216 226 / 35%);
-      color: var(--rose-light);
-      font: 10px var(--sans);
-      letter-spacing: .08em;
-      white-space: nowrap;
+      position: absolute; z-index: 3; left: 50%; bottom: 18px; transform: translateX(-50%);
+      padding: 6px 12px; border-radius: 999px; background: rgb(23 13 22 / 78%);
+      border: 1px solid rgb(255 216 226 / 35%); color: var(--rose-light);
+      font: 10px var(--sans); letter-spacing: .08em; white-space: nowrap;
     }
     .micro { margin: 14px auto 23px; color: #bda8b8; font: 11px/1.8 var(--sans); letter-spacing: .055em; }
 
     .story-card, .letter-card {
-      max-width: 490px;
-      margin: 28px auto 25px;
-      padding: 29px clamp(22px, 6vw, 34px);
-      border: 1px solid rgb(232 155 178 / 25%);
-      border-radius: 3px 22px 3px 22px;
-      background: linear-gradient(145deg, rgb(50 30 47 / 91%), rgb(24 15 25 / 96%));
-      box-shadow: 0 20px 60px #0006, inset 0 1px rgb(255 255 255 / 4%);
-      text-align: left;
+      max-width: 490px; margin: 26px auto 22px; padding: 29px clamp(22px, 6vw, 34px);
+      border: 1px solid rgb(232 155 178 / 25%); border-radius: 3px 22px 3px 22px;
+      background: linear-gradient(145deg, rgb(50 30 47 / 92%), rgb(24 15 25 / 97%));
+      box-shadow: 0 20px 60px #0006; text-align: left;
     }
     .story-card p, .letter-card p { margin: 0 0 15px; color: #eee0e7; font-size: 16px; line-height: 1.9; }
     .story-card p:last-child, .letter-card p:last-child { margin-bottom: 0; }
-    .letter-card { background: linear-gradient(145deg, rgb(58 33 51 / 95%), rgb(26 16 27 / 98%)); }
     .letter-card h2 { margin: 0 0 20px; color: var(--rose); text-align: center; font-size: 30px; }
     .letter-card .ask { margin: 24px 0 4px; color: var(--rose-light); text-align: center; font-size: 21px; font-weight: 700; line-height: 1.55; }
     .final-line { margin: 5px 0 8px; color: var(--rose-light); font-size: clamp(25px, 6vw, 37px); transition: opacity .22s ease; }
@@ -291,54 +281,27 @@
 
     .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
     button {
-      display: inline-flex;
-      min-height: 50px;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 14px 25px;
-      border: 1px solid #ffe4ea;
-      border-radius: 999px;
-      color: #381d2a;
+      display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 9px;
+      padding: 14px 25px; border: 1px solid #ffe4ea; border-radius: 999px; color: #381d2a;
       background: linear-gradient(135deg, #ffe0e6, #dc829f);
       box-shadow: 0 9px 30px #e779a52c, inset 0 1px #fff8;
-      cursor: pointer;
-      font: 600 11px var(--sans);
-      letter-spacing: .09em;
-      transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+      cursor: pointer; font: 600 11px var(--sans); letter-spacing: .09em;
+      transition: transform .2s ease, filter .2s ease;
     }
     button::after { content: "♡"; font-size: 14px; }
-    button.ghost {
-      background: rgb(40 22 39 / 75%);
-      color: var(--rose-light);
-      border-color: rgb(231 200 165 / 35%);
-      box-shadow: none;
-    }
-    button:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 13px 36px #e779a544; }
-    button:active { transform: scale(.98); }
-    button:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+    button.ghost { background: rgb(40 22 39 / 75%); color: var(--rose-light); border-color: rgb(231 200 165 / 35%); box-shadow: none; }
+    button:hover { transform: translateY(-2px); filter: brightness(1.06); }
     .footer { margin-top: 54px; color: #987e91; text-align: center; font: 8px var(--sans); letter-spacing: .3em; }
 
     .secret-modal[hidden] { display: none; }
     .secret-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: rgb(11 6 12 / 78%);
-      backdrop-filter: blur(8px);
+      position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px;
+      background: rgb(11 6 12 / 78%); backdrop-filter: blur(8px);
     }
     .memory-card {
-      width: min(100%, 420px);
-      padding: 26px 24px;
-      border-radius: 22px;
-      border: 1px solid rgb(231 200 165 / 38%);
-      background: linear-gradient(155deg, #3a2035, #1b101b);
-      box-shadow: 0 24px 70px #000b;
-      text-align: center;
-      animation: appear .35s ease both;
+      width: min(100%, 420px); padding: 26px 24px; border-radius: 22px;
+      border: 1px solid rgb(231 200 165 / 38%); background: linear-gradient(155deg, #3a2035, #1b101b);
+      text-align: center; animation: appear .35s ease both;
     }
     .memory-tag { color: var(--gold); font: 10px var(--sans); letter-spacing: .24em; text-transform: uppercase; }
     .memory-title { margin: 10px 0 8px; color: var(--rose-light); font-size: 25px; }
@@ -346,17 +309,6 @@
     .memory-dots { display: flex; justify-content: center; gap: 7px; margin-bottom: 16px; }
     .memory-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgb(255 216 226 / 28%); }
     .memory-dots span.active { background: var(--rose-light); transform: scale(1.2); }
-
-    @media (max-width: 420px) {
-      body::before { inset: 7px; border-radius: 17px; }
-      .topline { padding-top: 26px; }
-      main { padding: 26px 19px 48px; }
-      .visual { max-height: 67svh; min-height: 330px; border-radius: 180px 180px 21px 21px; }
-      .story-card, .letter-card { margin-top: 23px; padding-top: 24px; padding-bottom: 24px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition: none !important; }
-    }
   </style>
 </head>
 <body>
@@ -367,7 +319,7 @@
       <div class="eyebrow">sebuah kejutan kecil</div>
       <h1>Halo, <em>Vena.</em></h1>
       <p class="lead">Ada sesuatu yang ingin aku ceritakan ke kamu. Tapi sebelum itu, aku punya sesuatu untukmu.</p>
-      <div class="date-pill" id="dateBadge">♡ Resmi sejak tanggal 25</div>
+      <div class="date-pill" id="dateBadge">♡ Resmi tanggal 25</div>
       <div class="visual">
         <div class="art-layer" aria-hidden="true">
           <div class="bouquet-art">
@@ -404,7 +356,6 @@
         <p>Aku nggak tahu bagaimana akhirnya nanti. Aku cuma ingin kamu tahu satu hal: aku punya perasaan yang lebih dari sekadar suka sama kamu.</p>
         <p class="ask">Sekarang udah resmi, ya — makasih udah jadi pacarku, Vena ♡</p>
       </div>
-      <p class="micro">Tanggal 25 kita jadian, dan ini baru awalnya :)</p>
       <button type="button" data-next="heartScreen">Ada satu hal terakhir...</button>
     </section>
 
@@ -414,6 +365,7 @@
       <p class="lead">Dalam banyak bahasa, dengan satu perasaan yang sama.</p>
       <div class="visual interactive" id="heartVisual" title="Tap hati ini 5 kali untuk kejutan rahasia">
         <div class="art-layer heart-art" aria-hidden="true">
+          <div class="heart-ring" id="heartRing"></div>
           <svg viewBox="0 0 300 280" role="img" aria-label="Hati merah muda bercahaya">
             <defs><linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb2c8"/><stop offset=".55" stop-color="#f04476"/><stop offset="1" stop-color="#8e153f"/></linearGradient></defs>
             <path d="M150 258 C125 231 22 157 22 82 C22 5 116 -10 150 58 C184 -10 278 5 278 82 C278 157 175 231 150 258Z" fill="url(#heartGrad)" stroke="#ffc5d5" stroke-width="3"/>
@@ -463,24 +415,16 @@
     const target25 = new Date(now.getFullYear(), 11, 25);
     if (now > target25) target25.setFullYear(now.getFullYear() + 1);
     const diffDays = Math.ceil((target25 - now) / (1000 * 60 * 60 * 24));
-    dateBadge.textContent = diffDays === 0
-      ? "♡ Hari ini 25 Desember — resmi jadian!"
-      : `♡ Resmi tanggal 25 · ${diffDays} hari menuju 25 Des`;
+    dateBadge.textContent = diffDays === 0 ? "♡ Hari ini 25 Desember — resmi jadian!" : `♡ Resmi tanggal 25 · ${diffDays} hari menuju 25 Des`;
 
     function spawnHeartBurst(x, y, count = 10) {
       for (let i = 0; i < count; i++) {
         const h = document.createElement("span");
         h.textContent = i % 3 === 0 ? "✦" : "♡";
-        h.style.cssText = `
-          position:fixed; left:${x}px; top:${y}px; pointer-events:none; z-index:50;
-          color:#ffd8e2; font-size:${12 + Math.random() * 12}px;
-          transition:transform .9s ease-out, opacity .9s ease-out;
-        `;
+        h.style.cssText = `position:fixed;left:${x}px;top:${y}px;pointer-events:none;z-index:50;color:#ffd8e2;font-size:${12 + Math.random() * 12}px;transition:transform .9s ease-out,opacity .9s ease-out;`;
         document.body.appendChild(h);
         requestAnimationFrame(() => {
-          const dx = (Math.random() - 0.5) * 170;
-          const dy = -60 - Math.random() * 110;
-          h.style.transform = `translate(${dx}px, ${dy}px) scale(1.25)`;
+          h.style.transform = `translate(${(Math.random() - 0.5) * 170}px,${-60 - Math.random() * 110}px) scale(1.25)`;
           h.style.opacity = "0";
         });
         setTimeout(() => h.remove(), 950);
@@ -499,23 +443,14 @@
       });
     });
 
-    const phrases = [
-      "I love you, Vena.",
-      "Aku cinta kamu, Vena.",
-      "Saranghae, Vena.",
-      "Je t'aime, Vena.",
-      "Aishiteru, Vena."
-    ];
+    const phrases = ["I love you, Vena.", "Aku cinta kamu, Vena.", "Saranghae, Vena.", "Je t'aime, Vena.", "Aishiteru, Vena."];
     let pIdx = 0;
     const finalLine = document.querySelector(".final-line");
     setInterval(() => {
       if (!finalLine || document.getElementById("heartScreen").hidden) return;
       pIdx = (pIdx + 1) % phrases.length;
       finalLine.style.opacity = "0";
-      setTimeout(() => {
-        finalLine.textContent = phrases[pIdx];
-        finalLine.style.opacity = "1";
-      }, 220);
+      setTimeout(() => { finalLine.textContent = phrases[pIdx]; finalLine.style.opacity = "1"; }, 220);
     }, 2600);
 
     const memories = [
@@ -523,9 +458,7 @@
       { tag: "Tanggal 25", title: "Resmi Jadi Milikku", text: "Nggak harus sempurna kayak film—yang penting jujur, saling jaga, dan tetap milih satu sama lain." },
       { tag: "Catatan Rahasia", title: "Untuk Hari-Hari Ke Depan", text: "Kalau suatu saat kita lagi beda pendapat, inget lagi surat ini: rasanya tetap manis kok, Vena ♡" }
     ];
-    let mIdx = 0;
-    let tapCount = 0;
-
+    let mIdx = 0, tapCount = 0;
     const modal = document.getElementById("secretModal");
     const memoryTag = document.getElementById("memoryTag");
     const memoryTitle = document.getElementById("memoryTitle");
@@ -540,30 +473,19 @@
       memoryText.textContent = item.text;
       memoryDots.innerHTML = memories.map((_, i) => `<span class="${i === mIdx ? "active" : ""}"></span>`).join("");
     }
-
-    function openModal() {
-      renderMemory();
-      modal.hidden = false;
-    }
+    function openModal() { renderMemory(); modal.hidden = false; }
 
     document.getElementById("heartVisual").addEventListener("click", (e) => {
+      const ring = document.getElementById("heartRing");
+      ring.classList.remove("burst"); void ring.offsetWidth; ring.classList.add("burst");
       tapCount += 1;
       spawnHeartBurst(e.clientX, e.clientY, 12);
-      if (tapCount < 5) {
-        tapHint.textContent = `Tap hati 5x untuk kartu rahasia (${tapCount}/5)`;
-      } else {
-        tapCount = 0;
-        tapHint.textContent = "Kejutan terbuka! Tap lagi kapan aja ♡";
-        spawnHeartBurst(e.clientX, e.clientY, 24);
-        openModal();
-      }
+      if (tapCount < 5) tapHint.textContent = `Tap hati 5x untuk kartu rahasia (${tapCount}/5)`;
+      else { tapCount = 0; tapHint.textContent = "Kejutan terbuka! Tap lagi kapan aja ♡"; spawnHeartBurst(e.clientX, e.clientY, 24); openModal(); }
     });
 
     document.getElementById("openMemoriesBtn").addEventListener("click", openModal);
-    document.getElementById("nextMemoryBtn").addEventListener("click", () => {
-      mIdx = (mIdx + 1) % memories.length;
-      renderMemory();
-    });
+    document.getElementById("nextMemoryBtn").addEventListener("click", () => { mIdx = (mIdx + 1) % memories.length; renderMemory(); });
     document.getElementById("closeModalBtn").addEventListener("click", () => { modal.hidden = true; });
     modal.addEventListener("click", (e) => { if (e.target === modal) modal.hidden = true; });
   </script>
