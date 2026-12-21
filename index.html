@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#170d16">
+  <meta name="description" content="Sebuah kejutan kecil untuk Vena, dari Bare.">
+  <title>Untuk Vena ♡</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #170d16;
+      --plum: #281627;
+      --rose: #e89bb2;
+      --rose-light: #ffd8e2;
+      --cream: #fff4ec;
+      --muted: #d4bfcb;
+      --gold: #e7c8a5;
+      --serif: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; background: var(--night); }
+    body {
+      min-height: 100svh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 0%, #563047 0, transparent 42rem),
+        radial-gradient(ellipse at 8% 52%, #321b2d 0, transparent 27rem),
+        linear-gradient(160deg, #1b101b, #100b12 70%);
+      font-family: var(--serif);
+    }
+
+    body::before {
+      position: fixed;
+      z-index: 0;
+      inset: 12px;
+      border: 1px solid rgb(231 200 165 / 15%);
+      border-radius: 22px;
+      content: "";
+      pointer-events: none;
+    }
+
+    button { font: inherit; }
+    #stars { position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+    .star {
+      position: absolute;
+      color: var(--rose-light);
+      text-shadow: 0 0 15px #ff9fbe;
+      opacity: 0;
+      animation: drift linear infinite;
+    }
+    @keyframes drift {
+      0% { transform: translate3d(0, -8vh, 0) rotate(0); opacity: 0; }
+      12% { opacity: .65; }
+      85% { opacity: .4; }
+      100% { transform: translate3d(var(--shift), 108vh, 0) rotate(300deg); opacity: 0; }
+    }
+
+    .topline, main { position: relative; z-index: 1; }
+    .topline {
+      padding: 34px 18px 0;
+      color: #d5b6c5;
+      text-align: center;
+      font: 9px var(--sans);
+      letter-spacing: .42em;
+    }
+    main { width: min(100%, 650px); margin: auto; padding: 30px 24px 60px; }
+    .screen { text-align: center; animation: appear .75s ease both; }
+    .screen[hidden] { display: none; }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px 0 16px;
+      color: var(--gold);
+      font: 9px var(--sans);
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after {
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e7c8a5a8);
+      content: "";
+    }
+    .eyebrow::after { transform: rotate(180deg); }
+    h1, h2 { font-weight: 400; }
+    h1 {
+      margin: 10px 0 14px;
+      color: var(--cream);
+      font-size: clamp(48px, 12vw, 78px);
+      line-height: 1;
+      letter-spacing: -.045em;
+      text-shadow: 0 0 40px #ef8fb02b;
+    }
+    h1 em { color: var(--rose); font-style: italic; }
+    h2 {
+      margin: 14px auto 22px;
+      color: var(--rose-light);
+      font-size: clamp(29px, 7vw, 43px);
+      line-height: 1.18;
+      letter-spacing: -.025em;
+    }
+    .lead {
+      max-width: 390px;
+      margin: 0 auto;
+      color: var(--muted);
+      font: 13px/1.9 var(--sans);
+      letter-spacing: .025em;
+    }
+
+    .visual {
+      position: relative;
+      width: min(100%, 410px);
+      aspect-ratio: 9 / 14.5;
+      max-height: 72svh;
+      min-height: 360px;
+      margin: 30px auto 16px;
+      overflow: hidden;
+      border: 1px solid rgb(255 220 230 / 22%);
+      border-radius: 210px 210px 25px 25px;
+      background: #1b111c;
+      box-shadow: 0 28px 80px #0008, 0 0 0 7px rgb(231 200 165 / 4%);
+    }
+    .visual::after {
+      position: absolute;
+      z-index: 2;
+      inset: 10px;
+      border: 1px solid rgb(255 232 222 / 20%);
+      border-radius: 200px 200px 18px 18px;
+      content: "";
+      pointer-events: none;
+    }
+    .visual video { display: block; width: 100%; height: 100%; object-fit: cover; background: transparent; }
+    .video-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 44%, #563044, #241421 63%, #130c15);
+    }
+    .video-fallback.off { display: none; }
+    .bouquet-fallback {
+      position: relative;
+      width: 78%;
+      height: 72%;
+      filter: drop-shadow(0 16px 24px #0009);
+      animation: float 4.8s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(2px) rotate(-1deg); }
+      50% { transform: translateY(-9px) rotate(1deg); }
+    }
+    .stems {
+      position: absolute;
+      top: 38%;
+      left: 50%;
+      width: 5px;
+      height: 43%;
+      transform-origin: top;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #23432e, #8baa6b, #1c3828);
+      box-shadow: -42px 18px 0 -1px #547b4b, 42px 18px 0 -1px #547b4b;
+    }
+    .bloom { position: absolute; top: 19%; left: 50%; width: 58px; height: 68px; transform: translateX(-50%); }
+    .bloom::before, .bloom::after {
+      position: absolute;
+      inset: 0;
+      border-radius: 80% 80% 45% 45%;
+      background: linear-gradient(145deg, #ffe2e8, #e9789b 65%, #a93863);
+      box-shadow: 0 0 20px #f28eb255;
+      content: "";
+    }
+    .bloom::after { transform: rotate(55deg) scale(.82); background: linear-gradient(145deg, #ffd5df, #d95e88); }
+    .bloom i {
+      position: absolute;
+      z-index: 2;
+      top: 17px;
+      left: 17px;
+      width: 28px;
+      height: 45px;
+      transform: rotate(-18deg);
+      border-radius: 80%;
+      background: linear-gradient(145deg, #fff0f2, #e75f8c);
+    }
+    .bloom.b2 { top: 29%; left: 25%; transform: translateX(-50%) scale(.75) rotate(-22deg); }
+    .bloom.b3 { top: 28%; left: 75%; transform: translateX(-50%) scale(.8) rotate(20deg); }
+    .bloom.b4 { top: 13%; left: 37%; transform: translateX(-50%) scale(.7) rotate(-12deg); }
+    .bloom.b5 { top: 13%; left: 65%; transform: translateX(-50%) scale(.72) rotate(12deg); }
+    .paper {
+      position: absolute;
+      bottom: 10%;
+      left: 50%;
+      width: 65%;
+      height: 31%;
+      transform: translateX(-50%);
+      clip-path: polygon(7% 0, 93% 0, 67% 100%, 33% 100%);
+      background: repeating-linear-gradient(105deg, #8f6b56 0 7px, #d4b18e 7px 13px, #b28b69 13px 17px);
+    }
+    .ribbon {
+      position: absolute;
+      bottom: 22%;
+      left: 50%;
+      width: 68px;
+      height: 28px;
+      transform: translateX(-50%);
+      border: 7px solid #e98eaa;
+      border-radius: 50%;
+    }
+    .heart-fallback svg {
+      width: 78%;
+      max-height: 78%;
+      filter: drop-shadow(0 0 25px #fa426d88);
+      animation: heartbeat 2s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      12% { transform: scale(1.045); }
+      24% { transform: scale(1); }
+      36% { transform: scale(1.025); }
+      50% { transform: scale(1); }
+    }
+    .heart-fallback .inside {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff0f5;
+      font: 700 clamp(12px, 3vw, 18px) var(--sans);
+      letter-spacing: 2px;
+      text-shadow: 0 0 12px #fff;
+      white-space: nowrap;
+    }
+    .micro { margin: 14px auto 23px; color: #bda8b8; font: 11px/1.8 var(--sans); letter-spacing: .055em; }
+
+    .story-card, .letter-card {
+      max-width: 490px;
+      margin: 28px auto 25px;
+      padding: 29px clamp(22px, 6vw, 34px);
+      border: 1px solid rgb(232 155 178 / 25%);
+      border-radius: 3px 22px 3px 22px;
+      background: linear-gradient(145deg, rgb(50 30 47 / 91%), rgb(24 15 25 / 96%));
+      box-shadow: 0 20px 60px #0006, inset 0 1px rgb(255 255 255 / 4%);
+      text-align: left;
+    }
+    .story-card p, .letter-card p { margin: 0 0 15px; color: #eee0e7; font-size: 16px; line-height: 1.9; }
+    .story-card p:last-child, .letter-card p:last-child { margin-bottom: 0; }
+    .letter-card { background: linear-gradient(145deg, rgb(58 33 51 / 95%), rgb(26 16 27 / 98%)); }
+    .letter-card h2 { margin: 0 0 20px; color: var(--rose); text-align: center; font-size: 30px; }
+    .letter-card .ask { margin: 24px 0 4px; color: var(--rose-light); text-align: center; font-size: 21px; font-weight: 700; line-height: 1.55; }
+    .signature { margin-top: 22px !important; color: var(--gold) !important; text-align: right; }
+    .final-line { margin: 5px 0 8px; color: var(--rose-light); font-size: clamp(25px, 6vw, 37px); }
+    .final-sub { color: #cbb8ca; font: 12px/1.8 var(--sans); letter-spacing: .08em; }
+
+    button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 25px;
+      border: 1px solid #ffe4ea;
+      border-radius: 999px;
+      color: #381d2a;
+      background: linear-gradient(135deg, #ffe0e6, #dc829f);
+      box-shadow: 0 9px 30px #e779a52c, inset 0 1px #fff8;
+      cursor: pointer;
+      font: 600 11px var(--sans);
+      letter-spacing: .09em;
+      transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+    }
+    button::after { content: "♡"; font-size: 14px; }
+    button:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 13px 36px #e779a544; }
+    button:active { transform: scale(.98); }
+    button:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+    .footer { margin-top: 54px; color: #987e91; text-align: center; font: 8px var(--sans); letter-spacing: .3em; }
+
+    @media (max-width: 420px) {
+      body::before { inset: 7px; border-radius: 17px; }
+      .topline { padding-top: 26px; }
+      main { padding: 26px 19px 48px; }
+      .visual { max-height: 67svh; min-height: 330px; border-radius: 180px 180px 21px 21px; }
+      .story-card, .letter-card { margin-top: 23px; padding-top: 24px; padding-bottom: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stars" aria-hidden="true"></div>
+  <div class="topline">A LITTLE SURPRISE · FOR YOU</div>
+  <main>
+    <section class="screen" id="flowerScreen">
+      <div class="eyebrow">sebuah kejutan kecil</div>
+      <h1>Halo, <em>Vena.</em></h1>
+      <p class="lead">Ada sesuatu yang ingin aku ceritakan ke kamu. Tapi sebelum itu, aku punya sesuatu untukmu.</p>
+      <div class="visual">
+        <video id="flowerVideo" autoplay muted loop playsinline preload="metadata">
+          <source src="assets/lily_bouquet_vena.mp4" type="video/mp4">
+        </video>
+        <div class="video-fallback" id="flowerFallback" aria-hidden="true">
+          <div class="bouquet-fallback">
+            <div class="stems"></div><div class="bloom"><i></i></div>
+            <div class="bloom b2"><i></i></div><div class="bloom b3"><i></i></div>
+            <div class="bloom b4"><i></i></div><div class="bloom b5"><i></i></div>
+            <div class="paper"></div><div class="ribbon"></div>
+          </div>
+        </div>
+      </div>
+      <p class="micro">Sedikit bunga, untuk seseorang yang spesial ♡</p>
+      <button type="button" data-next="storyScreen">Aku mau lihat</button>
+    </section>
+
+    <section class="screen" id="storyScreen" hidden>
+      <div class="eyebrow">sebelum aku bilang...</div>
+      <h2>Ada hal yang sudah lama ingin aku ceritakan.</h2>
+      <div class="story-card">
+        <p>Aku memang nggak selalu pintar menyampaikan sesuatu lewat kata-kata.</p>
+        <p>Tapi aku senang bisa kenal kamu. Hal-hal sederhana kadang terasa lebih berarti, dan tanpa sadar, kamu jadi seseorang yang sering muncul di pikiranku.</p>
+        <p>Aku nggak mau membuat semuanya terdengar berlebihan. Aku cuma ingin jujur tentang apa yang aku rasakan.</p>
+      </div>
+      <button type="button" data-next="letterScreen">Lanjut, ya...</button>
+    </section>
+
+    <section class="screen" id="letterScreen" hidden>
+      <div class="eyebrow">ini yang sebenarnya ingin aku omongin</div>
+      <div class="letter-card">
+        <h2>Untuk Vena,</h2>
+        <p>Aku suka sama kamu, aku sayang sama kamu, dan aku juga cinta sama kamu.</p>
+        <p>Tapi bukan berarti perasaanku selalu indah, ya. Ada kalanya aku marah, kesal, kecewa, bahkan mungkin benci.</p>
+        <p>Aneh, ya? Rasanya seperti gado-gado, banyak rasa yang bercampur jadi satu. Ada manis, pedas, asin, dan sedikit pahit. Tapi justru semuanya saling melengkapi dan membuatnya punya rasa tersendiri.</p>
+        <p>Begitu juga perasaanku. Nggak selalu sempurna dan nggak selalu mudah dijelaskan, tapi semuanya nyata.</p>
+        <p>Aku nggak tahu bagaimana akhirnya nanti. Aku cuma ingin kamu tahu satu hal: aku punya perasaan yang lebih dari sekadar suka sama kamu.</p>
+        <p class="ask">Vena, mau nggak jadi pacarku? ♡</p>
+      </div>
+      <p class="micro">Aneh ya, padahal kita udah janjian tanggal 25, hehe... berarti udah resmi, ya? :)</p>
+      <button type="button" data-next="heartScreen">Ada satu hal terakhir...</button>
+    </section>
+
+    <section class="screen" id="heartScreen" hidden>
+      <div class="eyebrow">dan satu hal lagi...</div>
+      <h2 class="final-line">I love you, Vena.</h2>
+      <p class="lead">Dalam banyak bahasa, dengan satu perasaan yang sama.</p>
+      <div class="visual">
+        <video id="heartVideo" muted loop playsinline preload="metadata">
+          <source src="assets/love_heart_vena.mp4" type="video/mp4">
+        </video>
+        <div class="video-fallback heart-fallback" id="heartFallback" aria-hidden="true">
+          <svg viewBox="0 0 300 280" role="img" aria-label="Hati merah muda bercahaya">
+            <defs><linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb2c8"/><stop offset=".55" stop-color="#f04476"/><stop offset="1" stop-color="#8e153f"/></linearGradient></defs>
+            <path d="M150 258 C125 231 22 157 22 82 C22 5 116 -10 150 58 C184 -10 278 5 278 82 C278 157 175 231 150 258Z" fill="url(#heartGrad)" stroke="#ffc5d5" stroke-width="3"/>
+          </svg>
+          <div class="inside">I LOVE YOU</div>
+        </div>
+      </div>
+      <p class="final-sub">— dari aku, untukmu, Vena ♡</p>
+    </section>
+    <div class="footer">MADE WITH CARE · 25 DESEMBER</div>
+  </main>
+
+  <script>
+    const starLayer = document.getElementById("stars");
+    for (let i = 0; i < 34; i++) {
+      const star = document.createElement("span");
+      star.className = "star";
+      star.textContent = ["✦", "·", "♡"][i % 3];
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.fontSize = `${8 + Math.random() * 12}px`;
+      star.style.animationDuration = `${9 + Math.random() * 12}s`;
+      star.style.animationDelay = `${-Math.random() * 18}s`;
+      star.style.setProperty("--shift", `${Math.random() * 130 - 65}px`);
+      starLayer.appendChild(star);
+    }
+
+    function setupVideo(videoId, fallbackId) {
+      const video = document.getElementById(videoId);
+      const fallback = document.getElementById(fallbackId);
+      const showFallback = () => {
+        video.style.display = "none";
+        fallback.classList.remove("off");
+      };
+      video.addEventListener("error", showFallback);
+      video.addEventListener("loadeddata", () => fallback.classList.add("off"), { once: true });
+      return { video };
+    }
+
+    const flower = setupVideo("flowerVideo", "flowerFallback");
+    setupVideo("heartVideo", "heartFallback");
+    document.querySelectorAll("[data-next]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const current = button.closest(".screen");
+        const next = document.getElementById(button.dataset.next);
+        if (!current || !next) return;
+        const video = current.querySelector("video");
+        if (video) video.pause();
+        current.hidden = true;
+        next.hidden = false;
+        next.scrollIntoView({ behavior: "smooth", block: "start" });
+        const nextVideo = next.querySelector("video");
+        if (nextVideo) nextVideo.play().catch(() => {});
+      });
+    });
+    flower.video.play().catch(() => {});
+  </script>
+</body>
+</html>
