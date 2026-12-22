@@ -285,37 +285,89 @@ function show(n){
     say(q('.out'),LENTERA[+l.dataset.i]);L.scrollTop=0;if(!--left)open();
    })};
  }
- if(type==='gado'){
-  lock();let left=RASA.length;const col=['#8a4b1f','#e0342f','#f4f4f4','#4f9a43'],nama=['gula merah','cabai','garam','pare'];
-  const bumbu=['<path d="M8 36L14 14H34L40 36Q24 44 8 36Z" fill="#8a4b1f"/><ellipse cx="24" cy="14" rx="10" ry="3" fill="#b06a30"/>','<path d="M34 10Q36 34 8 42Q24 28 24 12Z" fill="#e0342f"/><path d="M29 12Q29 4 38 3" stroke="#3f8a35" stroke-width="4" fill="none"/>','<path d="M5 40L24 14L43 40Z" fill="#f4f4f4"/><path d="M20 28h4v4h-4zM28 34h4v4h-4zM14 35h4v4h-4z" fill="#b9c6e8"/>','<path d="M8 40C4 28 24 4 38 6C46 16 22 44 8 40Z" fill="#4f9a43"/><path d="M12 36L36 9" stroke="#a5d67f" stroke-width="3" stroke-dasharray="2 4" fill="none"/>'];
-  w.innerHTML=bumbu.map((s,i)=>`<div class="bumbu" data-i="${i}"><svg viewBox="0 0 48 48">${s}</svg>${nama[i]}<br><small>${RASA[i][0]}</small></div>`).join('')+'<svg class="cobek" viewBox="0 0 200 130"><ellipse cx="100" cy="62" rx="88" ry="30" fill="#55504c"/><path d="M12 62Q30 130 100 128Q170 130 188 62Q150 98 100 94Q50 98 12 62" fill="#3b3734"/><g class="isi"></g><g class="ulek"><path d="M108 66L150 8" stroke="#8d8580" stroke-width="18" stroke-linecap="round"/></g></svg><p class="out"></p>';
-  const cob=q('.cobek');
-  w.querySelectorAll('.bumbu').forEach(e=>e.onclick=()=>{
-   if(e.classList.contains('used'))return;e.classList.add('used');const i=+e.dataset.i,a=e.getBoundingClientRect(),c=cob.getBoundingClientRect();
-   e.querySelector('svg').animate([{transform:'none'},{transform:`translate(${(c.left+c.width/2-a.left-a.width/2)/2}px,-30px) rotate(180deg)`},{transform:`translate(${c.left+c.width/2-a.left-a.width/2}px,${c.top-a.top+30}px) rotate(360deg) scale(.4)`}],800);
-   say(q('.out'),RASA[i][1]);
-   wait(()=>{q('.isi').innerHTML+=[...Array(7)].map(()=>`<circle cx="${R(55,145)}" cy="${R(50,74)}" r="${R(3,8)}" fill="${col[i]}"/>`).join('');
-    if(--left)return;
-    wait(()=>{say(q('.out'),'diaduk dulu...');L.scrollTop=1e4;
-     q('.ulek').animate([0,1,2,3,4].map(k=>({transform:`translate(${[0,-55,-20,30,0][k]}px,${[0,-4,14,2,0][k]}px)`})),{duration:700,iterations:5});
-     q('.isi').animate([{opacity:1},{opacity:.6,transform:'translateX(6px)'},{opacity:1,transform:'translateX(-6px)'}],{duration:350,iterations:10});
-    },900);
-    wait(()=>{
-     const n2=(k,f)=>[...Array(k)].map((_,j)=>f(j,j/k*6.283)).join('');
-     const isi=n2(11,(j,t)=>`<ellipse cx="${100+Math.cos(t)*52}" cy="${75+Math.sin(t)*28}" rx="24" ry="11" fill="${j%2?'#4f9a43':'#76b852'}" transform="rotate(${t*57} ${100+Math.cos(t)*52} ${75+Math.sin(t)*28})"/>`)
-      +n2(4,(j)=>`<circle cx="${62+j*13}" cy="${60+j%2*12}" r="11" fill="#f4f1dc" stroke="#9bbf6a" stroke-width="3"/>`)
-      +n2(3,(j)=>`<rect x="${112+j*13}" y="${56+j%2*14}" width="17" height="17" rx="3" fill="#e2a84a" transform="rotate(15 ${120+j*13} 70)"/>`)
-      +[[80,90],[122,88]].map(([X,Y])=>`<ellipse cx="${X}" cy="${Y}" rx="17" ry="12" fill="#fff"/><circle cx="${X}" cy="${Y}" r="7" fill="#f7b51d"/>`).join('')
-      +'<path d="M55 68Q75 48 92 72T128 70Q150 68 142 88Q120 78 104 92T62 86" stroke="#a9672c" stroke-width="10" fill="none" stroke-linecap="round" opacity=".95"/>'
-      +[[45,40,'#ffc9d2'],[150,38,'#ffe6a3'],[100,28,'#fff1d6']].map(([X,Y,f])=>`<circle cx="${X}" cy="${Y}" r="17" fill="${f}" stroke="#d9a86a" stroke-width="2" stroke-dasharray="4 3"/>`).join('');
-     cob.setAttribute('viewBox','0 0 200 140');cob.innerHTML='<ellipse cx="100" cy="80" rx="96" ry="54" fill="#f6eef2"/><ellipse cx="100" cy="78" rx="80" ry="43" fill="#e7dce6"/>'+'<defs><filter id="tx" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feDiffuseLighting in="n" surfaceScale="1.6" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting><feComposite in="l" in2="d" operator="arithmetic" k1="1.15" k3=".08" result="m"/><feComposite in="m" in2="d" operator="in"/><feDropShadow dy="2" stdDeviation="1.5" flood-opacity=".4"/></filter></defs><g filter="url(#tx)">'+isi+'</g>';
-     cob.animate([{transform:'scale(.3) rotate(-90deg)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'none'}],{duration:1200,easing:'ease-out'});
-     say(q('.out'),'ternyata cinta itu indah justru karena campurannya: manisnya senyum kamu, pedasnya nggak mau ngalah, asinnya cerita receh kita, dan pahitnya jarak. diaduk jadi satu, rasanya jadi kita ♡');
-     open();L.scrollTop=1e4;
-    },4600);
-   },750);
+if (type === 'gado') {
+  lock();
+  let left = RASA.length;
+  const col = ['#8a4b1f', '#e0342f', '#f4f4f4', '#4f9a43'];
+  const nama = ['gula merah', 'cabai', 'garam', 'pare'];
+  const bumbu = [
+    '<path d="M8 36L14 14H34L40 36Q24 44 8 36Z" fill="#8a4b1f"/><ellipse cx="24" cy="14" rx="10" ry="3" fill="#b06a30"/>',
+    '<path d="M34 10Q36 34 8 42Q24 28 24 12Z" fill="#e0342f"/><path d="M29 12Q29 4 38 3" stroke="#3f8a35" stroke-width="4" fill="none"/>',
+    '<path d="M5 40L24 14L43 40Z" fill="#f4f4f4"/><path d="M20 28h4v4h-4zM28 34h4v4h-4zM14 35h4v4h-4z" fill="#b9c6e8"/>',
+    '<path d="M8 40C4 28 24 4 38 6C46 16 22 44 8 40Z" fill="#4f9a43"/><path d="M12 36L36 9" stroke="#a5d67f" stroke-width="3" stroke-dasharray="2 4" fill="none"/>'
+  ];
+
+  w.innerHTML =
+    bumbu.map((s, i) => `<div class="bumbu" data-i="${i}"><svg viewBox="0 0 48 48">${s}</svg>${nama[i]}<br><small>${RASA[i][0]}</small></div>`).join('') +
+    '<svg class="cobek" viewBox="0 0 200 130"><ellipse cx="100" cy="62" rx="88" ry="30" fill="#55504c"/><path d="M12 62Q30 130 100 128Q170 130 188 62Q150 98 100 94Q50 98 12 62" fill="#3b3734"/><g class="isi"></g><g class="ulek"><path d="M108 66L150 8" stroke="#8d8580" stroke-width="18" stroke-linecap="round"/></g></svg>' +
+    '<p class="out"></p>' +
+    '<button class="ulek-btn" style="display:none">ulek sekarang ♡</button>';
+
+  const cob = q('.cobek');
+  const btnUlek = q('.ulek-btn');
+
+  btnUlek.onclick = () => {
+    btnUlek.style.display = 'none';
+    say(q('.out'), 'diaduk dulu...');
+    L.scrollTop = 1e4;
+    q('.ulek').animate(
+      [0, 1, 2, 3, 4].map(k => ({
+        transform: `translate(${[0, -55, -20, 30, 0][k]}px,${[0, -4, 14, 2, 0][k]}px)`
+      })),
+      { duration: 700, iterations: 5 }
+    );
+    q('.isi').animate(
+      [{ opacity: 1 }, { opacity: .6, transform: 'translateX(6px)' }, { opacity: 1, transform: 'translateX(-6px)' }],
+      { duration: 350, iterations: 10 }
+    );
+
+    wait(() => {
+      const n2 = (k, f) => [...Array(k)].map((_, j) => f(j, j / k * 6.283)).join('');
+      const isi =
+        n2(11, (j, t) => `<ellipse cx="${100 + Math.cos(t) * 52}" cy="${75 + Math.sin(t) * 28}" rx="24" ry="11" fill="${j % 2 ? '#4f9a43' : '#76b852'}" transform="rotate(${t * 57} ${100 + Math.cos(t) * 52} ${75 + Math.sin(t) * 28})"/>`) +
+        n2(4, (j) => `<circle cx="${62 + j * 13}" cy="${60 + j % 2 * 12}" r="11" fill="#f4f1dc" stroke="#9bbf6a" stroke-width="3"/>`) +
+        n2(3, (j) => `<rect x="${112 + j * 13}" y="${56 + j % 2 * 14}" width="17" height="17" rx="3" fill="#e2a84a" transform="rotate(15 ${120 + j * 13} 70)"/>`) +
+        [[80, 90], [122, 88]].map(([X, Y]) => `<ellipse cx="${X}" cy="${Y}" rx="17" ry="12" fill="#fff"/><circle cx="${X}" cy="${Y}" r="7" fill="#f7b51d"/>`).join('') +
+        '<path d="M55 68Q75 48 92 72T128 70Q150 68 142 88Q120 78 104 92T62 86" stroke="#a9672c" stroke-width="10" fill="none" stroke-linecap="round" opacity=".95"/>' +
+        [[45, 40, '#ffc9d2'], [150, 38, '#ffe6a3'], [100, 28, '#fff1d6']].map(([X, Y, f]) => `<circle cx="${X}" cy="${Y}" r="17" fill="${f}" stroke="#d9a86a" stroke-width="2" stroke-dasharray="4 3"/>`).join('');
+
+      cob.setAttribute('viewBox', '0 0 200 140');
+      cob.innerHTML =
+        '<ellipse cx="100" cy="80" rx="96" ry="54" fill="#f6eef2"/><ellipse cx="100" cy="78" rx="80" ry="43" fill="#e7dce6"/>' +
+        '<defs><filter id="tx" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feDiffuseLighting in="n" surfaceScale="1.6" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting><feComposite in="l" in2="d" operator="arithmetic" k1="1.15" k3=".08" result="m"/><feComposite in="m" in2="d" operator="in"/><feDropShadow dy="2" stdDeviation="1.5" flood-opacity=".4"/></filter></defs><g filter="url(#tx)">' + isi + '</g>';
+      cob.animate(
+        [{ transform: 'scale(.3) rotate(-90deg)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .7 }, { transform: 'none' }],
+        { duration: 1200, easing: 'ease-out' }
+      );
+      say(q('.out'), 'ternyata cinta itu indah justru karena campurannya: manisnya senyum kamu, pedasnya nggak mau ngalah, asinnya cerita receh kita, dan pahitnya jarak. diaduk jadi satu, rasanya jadi kita ♡');
+      open();
+      L.scrollTop = 1e4;
+    }, 3600);
+  };
+
+  w.querySelectorAll('.bumbu').forEach(e => e.onclick = () => {
+    if (e.classList.contains('used')) return;
+    e.classList.add('used');
+    const i = +e.dataset.i;
+    const a = e.getBoundingClientRect();
+    const c = cob.getBoundingClientRect();
+    e.querySelector('svg').animate(
+      [
+        { transform: 'none' },
+        { transform: `translate(${(c.left + c.width / 2 - a.left - a.width / 2) / 2}px,-30px) rotate(180deg)` },
+        { transform: `translate(${c.left + c.width / 2 - a.left - a.width / 2}px,${c.top - a.top + 30}px) rotate(360deg) scale(.4)` }
+      ],
+      800
+    );
+    say(q('.out'), RASA[i][1]);
+    wait(() => {
+      q('.isi').innerHTML += [...Array(7)].map(() => `<circle cx="${R(55, 145)}" cy="${R(50, 74)}" r="${R(3, 8)}" fill="${col[i]}"/>`).join('');
+      if (--left) return;
+      btnUlek.style.display = '';
+      L.scrollTop = 1e4;
+    }, 750);
   });
- }
+}
  if(type==='tahan'){
   w.innerHTML='<button class="hold">♥</button>';const e=q('.hold');let v=0,down=false;
   const f=()=>{if(!e.isConnected)return;v=Math.max(0,Math.min(1,v+(down?.009:-.02)));e.style.setProperty('--v',v*100+'%');e.style.transform=`scale(${1+v*.35})`;
