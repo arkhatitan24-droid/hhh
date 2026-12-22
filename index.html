@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10091d">
+<meta name="description" content="A little story made with love, for Vena.">
+<title>A Story Made of Love ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="ambient" aria-hidden="true"></div>
+<div id="app">
+  <section class="scene active" id="awakening" aria-label="Pembukaan">
+    <div class="intro-copy" id="introCopy"></div>
+    <div class="heart-burst" id="burstHeart" aria-hidden="true">♡</div>
+  </section>
+
+  <section class="scene" id="bouquet" aria-label="Buket bunga">
+    <div class="scene-heading">
+      <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+      <h1 class="script-title">something beautiful,<br><i>just for you.</i></h1>
+    </div>
+    <div class="bouquet-stage">
+      <svg id="bouquetSvg" viewBox="0 0 600 680" role="img" aria-label="Buket bunga pastel yang sedang mekar">
+        <defs>
+          <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f7dce9"/><stop offset=".48" stop-color="#bda4d2"/><stop offset="1" stop-color="#80658f"/>
+          </linearGradient>
+          <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop stop-color="#263e39"/><stop offset=".5" stop-color="#8aa88a"/><stop offset="1" stop-color="#344e43"/>
+          </linearGradient>
+          <radialGradient id="petalPink"><stop stop-color="#fff2f7"/><stop offset=".7" stop-color="#f2a9c6"/><stop offset="1" stop-color="#c86e9c"/></radialGradient>
+          <radialGradient id="petalWhite"><stop stop-color="#fff"/><stop offset=".75" stop-color="#f7e9f0"/><stop offset="1" stop-color="#d9c3d7"/></radialGradient>
+          <radialGradient id="petalLav"><stop stop-color="#fff"/><stop offset=".72" stop-color="#d9c4ee"/><stop offset="1" stop-color="#9e82ba"/></radialGradient>
+          <linearGradient id="leafGrad"><stop stop-color="#b2c6a2"/><stop offset="1" stop-color="#355b4c"/></linearGradient>
+          <filter id="softGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g id="stems"></g><g id="leaves"></g><g id="blooms"></g>
+        <g id="wrapper" opacity="0">
+          <path d="M112 345 Q300 400 488 345 L405 638 Q300 674 195 638Z" fill="url(#paperGrad)" stroke="#f9e5f0" stroke-opacity=".7" stroke-width="3"/>
+          <path d="M112 345 Q300 440 488 345 L451 410 Q300 492 149 410Z" fill="#f5d9e8" opacity=".7"/>
+          <path d="M195 638 Q300 585 405 638 Q300 690 195 638Z" fill="#92749e"/>
+          <path d="M245 540 Q300 570 355 540" fill="none" stroke="#f7c2d9" stroke-width="12" stroke-linecap="round"/>
+          <path d="M300 555 C255 510 226 550 278 574 C225 603 280 615 300 580 C320 615 375 603 322 574 C374 550 345 510 300 555Z" fill="#e8a8c7" stroke="#fbe0ed" stroke-width="3"/>
+        </g>
+      </svg>
+      <div class="bouquet-glow"></div>
+    </div>
+    <p class="bouquet-caption" id="bouquetCaption">a small bouquet, carrying a thousand feelings.</p>
+  </section>
+
+  <section class="scene" id="words" aria-label="Cerita">
+    <div class="story-wrap">
+      <p class="eyebrow">BEFORE I TELL YOU</p>
+      <h2 class="story-title">ada hal yang sudah lama<br>ingin aku ceritakan.</h2>
+      <div class="story-lines" id="storyLines"></div>
+    </div>
+  </section>
+
+  <section class="scene" id="letter" aria-label="Surat untuk Vena">
+    <p class="eyebrow">THIS IS FROM MY HEART</p>
+    <div class="envelope-scene" id="envelopeScene">
+      <div class="envelope">
+        <div class="env-back"></div><div class="letter-paper" id="letterPaper">
+          <div class="letter-inner">
+            <p class="letter-kicker">a letter for you</p>
+            <h2>untuk Vena,</h2>
+            <div id="letterText"></div>
+            <p class="ask">Vena, mau nggak jadi pacarku ♡</p>
+            <p class="letter-sign">— dari aku</p>
+          </div>
+        </div>
+        <div class="env-front"></div><div class="env-flap"></div>
+        <div class="wax">♡</div>
+      </div>
+    </div>
+    <p class="letter-hint" id="letterHint">sebuah surat kecil, dengan perasaan yang besar.</p>
+  </section>
+
+  <section class="scene" id="heartScene" aria-label="Hati dalam banyak bahasa">
+    <p class="eyebrow">ONE FEELING, MANY LANGUAGES</p>
+    <h2 class="heart-heading">there is one more thing...</h2>
+    <div class="heart-interaction" id="heartInteraction" role="button" tabindex="0" aria-label="Sentuh hati">
+      <canvas id="wordHeart" width="720" height="620"></canvas>
+      <div class="heart-prompt" id="heartPrompt">sentuh hatinya ♡</div>
+    </div>
+    <p class="heart-note" id="heartNote">some feelings are bigger than words.</p>
+  </section>
+
+  <section class="scene" id="ending" aria-label="Penutup">
+    <div class="ending-glow"></div>
+    <div class="ending-content">
+      <p class="eyebrow">AND ALWAYS,</p>
+      <h1 class="ending-title">I love you,<br><i>Vena.</i></h1>
+      <p class="ending-sub">in every language, in every little universe.</p>
+      <div class="ending-heart">♡</div>
+      <button class="replay" id="replay">ulang cerita dari awal ↺</button>
+    </div>
+  </section>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
