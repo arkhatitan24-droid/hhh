@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Surat kecil untukmu</title><meta name="claude:search" content="Sebuah surat digital berisi maaf dan terima kasih, dengan amplop yang bisa dibuka, seekor kucing kecil, dan pilihan bahasa Indonesia atau Inggris.">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#4a4f73,#1d2138 60%,#10111f) fixed;color:#3a2f2a;font:19px/1.75 Kalam,'Segoe Print',cursive;overflow-x:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:520px;margin:auto;padding:56px 18px 40px;text-align:center}
+#lang{position:absolute;top:12px;right:16px;font:inherit;font-size:15px;background:#ffffff14;color:#f6ead2;border:1px solid #f6ead255;border-radius:20px;padding:2px 14px}
+h1{color:#f8ecd4;font-weight:400;font-size:30px;margin:0 0 30px}
+#env{display:block;width:min(300px,86%);margin:30px auto;border:0;background:none;padding:0;cursor:pointer;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 20px 22px #0009)}
+#flap{transform-origin:150px 22px;transition:transform .7s}.buka #flap{transform:scaleY(-.85)}
+#hint{color:#d9d3ee;font-size:17px}
+article{display:none;text-align:left;padding:30px 26px;border-radius:3px;background:repeating-linear-gradient(#0000 0 32px,#8a6a4a22 32px 33px),linear-gradient(100deg,#f3e7cd,#fbf3df 45%,#eeddbd);box-shadow:0 25px 50px #0008,inset 0 0 40px #a9824a44;transform:rotate(-.6deg)}
+article p{margin:0 0 20px;opacity:0;transform:translateY(12px);transition:1s}article p.ada{opacity:1;transform:none}
+.buka article{display:block}.buka #env,.buka #hint{display:none}
+#cat{display:block;width:170px;margin:26px auto 0;background:none;border:0;cursor:pointer}
+#napas{transform-origin:80px 100px;animation:napas 3s ease-in-out infinite}#ekor{transform-origin:122px 88px;animation:ekor 2.6s ease-in-out infinite}
+#melek{display:none}.bangun #melek{display:block}.bangun #merem{display:none}
+#meong{color:#f8ecd4;min-height:2em}
+@keyframes float{50%{translate:0 -10px}}@keyframes napas{50%{transform:scale(1.02,1.05)}}@keyframes ekor{50%{transform:rotate(-16deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h2{color:#f8ecd4;font-weight:300;font-size:20px;margin:48px 0 8px}
+#lagi{display:none}.buka #lagi{display:block}#jar,#laut{background:none;border:0;cursor:pointer}
+#jar:active{rotate:-7deg}#nota:not(:empty){display:inline-block;background:#f4d58d;color:#3a2f2a;padding:12px 18px;rotate:-2deg;box-shadow:0 8px 18px #0007;max-width:80%}
+#laut{width:100%;overflow:hidden;height:90px;border-bottom:3px dashed #8fb6d988}#boat{transition:translate 6s ease-in,opacity 6s;animation:float 3s ease-in-out infinite}
+.pergi #boat{translate:320px 0;opacity:0}#dadah{color:#f8ecd4;min-height:2em}article s{opacity:.55}
+#buket,#hati{display:block;width:100%;margin:0 auto}
+</style></head><body>
+<canvas id="c"></canvas>
+<main>
+<button id="lang">English</button>
+<h1 data-en="Hi, you.">Hai, kamu.</h1>
+<button id="env" aria-label="Buka surat / Open the letter"><svg viewBox="0 0 300 200">
+<rect x="10" y="20" width="280" height="170" rx="6" fill="#e9d6b0"/><path d="M10 190L150 95L290 190" fill="#f1e1bf" stroke="#c4a777"/>
+<path id="flap" d="M10 22H290L150 125Z" fill="#dcc391" stroke="#b9995f"/>
+<circle cx="150" cy="118" r="21" fill="#9c2f36"/><path d="M150 130c-18-11-11-25 0-16 11-9 18 5 0 16z" fill="#e8b4a8"/></svg></button>
+<div id="hint" data-en="Tap the envelope. No rush.">Ketuk amplopnya. Pelan-pelan aja.</div>
+<article><p data-en="hi. &lt;s&gt;how are you&lt;/s&gt; ... weird thing to ask now, huh.">hai. <s>apa kabar</s> ... aneh ya nanya gitu sekarang.</p>
+<p data-en="sorry i didn't answer that message. i went cold. you were honest and i just went quiet.">maaf, waktu kamu kirim pesan itu aku gak jawab. malah cuek. kamu udah jujur, aku malah diem.</p>
+<p data-en="sorry too that sometimes i only talked to you when i was drunk. &lt;s&gt;i didn't mean to&lt;/s&gt; it wasn't fair to you.">maaf juga, kadang aku baru ngajak ngobrol pas lagi mabuk. <s>itu gak sengaja</s> itu gak adil buat kamu.</p>
+<p data-en="you said you couldn't make me happy. i thought we were okay.">kamu bilang gak bisa bahagiain aku. padahal menurutku kita baik-baik aja.</p>
+<p data-en="but alright. thank you for trying. really.">tapi ya udah. makasih udah pernah nyoba. beneran.</p>
+<p data-en="this isn't me asking you back, don't worry. good luck with your studies.">ini bukan ngajak balikan, tenang. semangat belajarnya ya.</p>
+</article>
+<section id="lagi">
+<h2 data-en="these won't wilt.">yang ini gak bakal layu.</h2>
+<canvas id="buket" width="540" height="620" role="img" aria-label="Buket lily / Lily bouquet"></canvas>
+<h2 data-en="in case one language wasn't enough.">kalau satu bahasa gak cukup.</h2>
+<canvas id="hati" width="540" height="500" role="img" aria-label="I love you"></canvas>
+<h2 data-en="a jar of small things. take one.">toples isi hal-hal kecil. ambil satu.</h2>
+<button id="jar" aria-label="Toples / Jar"><svg viewBox="0 0 120 140" width="130"><rect x="32" y="6" width="56" height="18" rx="4" fill="#a87b4f"/><path d="M30 26Q14 38 15 62L18 118Q20 134 38 134H84Q101 133 102 117L105 60Q105 37 90 26Z" fill="#bfe0ee22" stroke="#d8edf5" stroke-width="3"/><g stroke="#0003"><path d="M30 110l22-10 8 18-22 9z" fill="#f4d58d"/><path d="M62 104l26 3-5 22-24-5z" fill="#e9a6a4"/><path d="M42 84l24-4 2 21-23 3z" fill="#b9d8a6"/><path d="M68 78l20 9-11 18-17-12z" fill="#f3e7cd"/></g><path d="M28 48q-6 24-1 52" stroke="#fff6" stroke-width="4" fill="none"/></svg></button>
+<div id="nota" aria-live="polite"></div>
+<h2 data-en="last one. let the paper boat go.">terakhir. lepasin perahu kertasnya.</h2>
+<button id="laut" aria-label="Lepaskan perahu / Let the boat go"><svg id="boat" viewBox="0 0 100 60" width="90"><path d="M5 36H95L76 56H24Z" fill="#f3e7cd"/><path d="M50 4L76 36H24Z" fill="#fffaf0"/><path d="M50 4V36" stroke="#c4a777"/></svg></button>
+<div id="dadah"></div>
+</section>
+<button id="cat" aria-label="Kucing / Cat"><svg viewBox="0 0 160 120">
+<ellipse cx="80" cy="106" rx="66" ry="8" fill="#0005"/>
+<path id="ekor" d="M122 92q34 4 22-30" fill="none" stroke="#d98e4a" stroke-width="12" stroke-linecap="round"/>
+<g id="napas"><ellipse cx="90" cy="82" rx="46" ry="25" fill="#e39a54"/><path d="M92 58q4 12 0 20M108 62q4 10 1 18" stroke="#b96f34" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<path d="M22 62L26 34L44 50ZM58 50L76 34L80 62Z" fill="#e39a54"/><circle cx="51" cy="72" r="29" fill="#eaa663"/><ellipse cx="51" cy="84" rx="15" ry="10" fill="#f8e3c6"/>
+<path d="M47 79h8l-4 5z" fill="#a5485a"/><path id="merem" d="M34 69q6 6 12 0M57 69q6 6 12 0" fill="none" stroke="#3a241a" stroke-width="3" stroke-linecap="round"/>
+<g id="melek" fill="#2d1c14"><circle cx="40" cy="69" r="5"/><circle cx="63" cy="69" r="5"/></g></svg></button>
+<div id="meong" aria-live="polite"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);let en=false,n=0;
+const teks=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.innerHTML,e.dataset.en]);
+const kata=[['Meong. (dia udah nulis ini serius banget, lho)','Meow. (they took this very seriously, you know)'],['Elus lagi boleh.','One more pat is fine.'],['Jangan lupa minum air, ya.','Remember to drink some water.']];
+$('#lang').onclick=()=>{en=!en;teks.forEach(([e,i,x])=>e.innerHTML=en?x:i);$('#lang').textContent=en?'Indonesia':'English';document.documentElement.lang=en?'en':'id';$('#meong').textContent=$('#nota').textContent=$('#dadah').textContent=''};
+$('#env').onclick=()=>{$('#env').classList.add('x');document.querySelector('main').classList.add('cek');$('#flap').style.transform='scaleY(-.85)';
+ setTimeout(()=>{$('main').classList.add('buka');document.querySelectorAll('article p').forEach((p,i)=>setTimeout(()=>p.classList.add('ada'),300+i*900))},800)};
+$('#cat').onclick=()=>{$('#cat').classList.add('bangun');$('#meong').textContent=kata[n++%3][en?1:0];setTimeout(()=>$('#cat').classList.remove('bangun'),2200)};
+const nota=[['makasih udah pernah mau bikin aku bahagia.','thank you for wanting to make me happy.'],['kamu gak gagal, kok.','you didn\'t fail, you know.'],['maaf ya, diemku nyebelin.','sorry, my silence was annoying.'],['belajar boleh, begadang jangan keterusan.','study hard, but don\'t stay up every night.'],['toplesnya udah mau kosong. aku juga udah lega.','the jar is almost empty. i feel lighter too.']];let m=0;
+$('#jar').onclick=()=>$('#nota').textContent=nota[m++%5][en?1:0];
+$('#laut').onclick=()=>{$('#laut').classList.add('pergi');setTimeout(()=>$('#dadah').textContent=en?'take care, okay.':'hati-hati di jalanmu, ya.',5500)};
+const c=$('#c'),g=c.getContext('2d'),diam=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function langit(t){if(c.width!=innerWidth||c.height!=innerHeight){c.width=innerWidth;c.height=innerHeight}g.clearRect(0,0,c.width,c.height);
+ for(let i=0;i<60;i++){g.globalAlpha=.35+.35*Math.sin(t/900+i*7);g.fillStyle='#fff6dc';g.fillRect(i*137.5%c.width,i*91.3%c.height,2,2)}
+ for(let i=0;i<12;i++){const y=(t/(38+i%4*9)+i*173)%(c.height+40)-20,x=(i*97%c.width)+Math.sin(t/1300+i)*30;g.globalAlpha=.55;g.fillStyle='#e9a6a4';g.beginPath();g.ellipse(x,y,7,4,t/900+i,0,7);g.fill()}
+ g.globalAlpha=1;if(!diam)requestAnimationFrame(langit)}
+requestAnimationFrame(langit);
+const bc=$('#buket'),b=bc.getContext('2d'),hc=$('#hati'),h=hc.getContext('2d');
+const acak=i=>Math.abs(Math.sin(i*78.233)*43758.5)%1,unit=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},silang=(a,c)=>[a[1]*c[2]-a[2]*c[1],a[2]*c[0]-a[0]*c[2],a[0]*c[1]-a[1]*c[0]];
+const bunga=Array.from({length:10},(_,i)=>{const y=1-i/10*.62,r=Math.sqrt(1-y*y),a=i*2.4,n=unit([r*Math.cos(a),y,r*Math.sin(a)]),s=unit(silang(n,[0,.1,1])),t=silang(n,s);return{n,s,t,p:[n[0]*118,n[1]*80+35,n[2]*118],lily:i%2==0}});
+let mulai=0;
+function buket(ms){const T=diam?7:((ms-mulai)/1000)%16,m=Math.min(1,T/5,(16-T)/2),e=m*m*(3-2*m),rot=diam?0:ms/3200,cs=Math.cos(rot),sn=Math.sin(rot),ember=Array.from({length:80},()=>[]);
+ const titik=(x,y,z,w,s=3.4)=>{const X=x*cs-z*sn,R=x*sn+z*cs,Z=R*.78+y*.63,Y=y*.78-R*.63,k=600/(600-Z);ember[Math.max(0,Math.min(79,(Z+200)/5|0))].push([270+X*k,300-Y*k,s*k,w])};
+ for(const f of bunga){const P=(u,q,a,s,w)=>{const c=Math.cos(a),d=Math.sin(a),o=[0,1,2].map(j=>f.p[j]*(.4+.75*e)+(f.s[j]*c+f.t[j]*d)*u+(f.s[j]*-d+f.t[j]*c)*q+f.n[j]*w);titik(...o,s)};
+  if(f.lily){for(let p=0;p<6;p++){const a=p*1.047+f.n[0]*3,L=80*(.4+.6*e);for(let i=1;i<=18;i++){const u=i/18,lebar=Math.sin(Math.PI*u*.93)*(p%2?16:23)*(.4+.6*e);for(let j=-5;j<=5;j++){const v=j/5,bin=u<.7&&Math.abs(v)<.7&&acak(p*997+i*31+j)>.86;
+      P(u*L*(.25+.75*e),v*lebar,a,bin?'#8d1545':Math.abs(v)>.85?'#fff3f4':Math.abs(v)<.12?'#c2316a':u<.45?'#c92f6b':u<.75?'#ee7ba4':'#f9c4d5',(1-e)*u*50+Math.sin(u*2.6)*24*e-u*u*u*16*e+v*v*6)}}}
+    for(let p=0;p<6;p++)for(let i=0;i<=9;i++)P(i*2.6*e,0,p*1.047+.5,i==9?'#b5561d':'#e9efc0',14+i*3.4)}
+  else for(let i=0;i<300;i++){const u=i/300,a=i*2.4;P(u*42*(.5+.5*e),0,a,i%9<3?'#5e1f35':u<.5?'#8e3450':'#b4546c',20-u*u*18+(i%3))}}
+ for(let i=0;i<7000;i++){const u=acak(i),a=acak(i+.3)*6.283,r=18+u*u*55+u*70,c=Math.cos(a*14);titik(Math.cos(a)*r,-245+u*260+(u>.93?c*7:0),Math.sin(a)*r,u>.96?'#fff8ec':c>.3?'#ecdcc0':'#cfb995',5)}
+ for(let i=0;i<420;i++){const a=acak(i+5)*6.283,y=acak(i+9);titik(Math.cos(a)*(132+acak(i)*22),20+y*70,Math.sin(a)*(132+acak(i)*22),i%3?'#f4f1e6':'#5f8a5a',2.6)}
+ for(let i=0;i<300;i++){const a=i/300*6.283;titik(Math.cos(a)*(27+i%3),-195+(i%5),Math.sin(a)*(27+i%3),'#b3263a',4)}
+ b.clearRect(0,0,540,620);for(const l of ember)for(const[x,y,s,w]of l){b.fillStyle=w;b.fillRect(x,y,s,s)}
+ const x=270+Math.cos(ms/1700)*190,y=190+Math.sin(ms/1100)*90,k=.35+Math.abs(Math.sin(ms/130))*.65;
+ b.save();b.translate(x,y);b.rotate(Math.sin(ms/900)*.3);b.scale(k,1);for(const s of[-1,1]){b.fillStyle='#4aa8e8';b.beginPath();b.ellipse(s*17,-8,19,13,s*-.5,0,7);b.fill();b.fillStyle='#9ad6ff';b.beginPath();b.ellipse(s*12,11,11,9,s*.6,0,7);b.fill()}b.fillStyle='#2b2438';b.fillRect(-2,-14,4,32);b.restore()}
+const cinta=['I love you','Aku cinta kamu','Aku tresna kowe','Je t’aime','Te amo','Ti amo','Eu te amo','Ich liebe dich','Ik hou van jou','Jag älskar dig','Kocham cię','Seni seviyorum','Mahal kita','Σ’ αγαπώ','Я люблю тебя','愛してる','我爱你','사랑해','ฉันรักคุณ','أحبك','मुझे तुमसे प्यार है'];
+let kataHati;
+const dalam=(px,py)=>{const x=(px-270)/215,y=(245-py)/195;return (x*x+y*y-1)**3-x*x*y**3<=0};
+function susun(){kataHati=[];h.font='17px Kalam,sans-serif';let n=0;
+ for(let y=28;y<460;y+=21)for(let x=10;x<530;){const k=cinta[n%cinta.length],w=h.measureText(k).width;
+  if(dalam(x,y-6)&&dalam(x+w,y-6)&&dalam(x+w/2,y-6)){kataHati.push([k,x,y]);x+=w+9;n++}else x+=4}}
+function hati(ms){if(!kataHati)susun();const T=diam?9:(ms/1000)%14,d=1+Math.pow(Math.max(0,Math.sin(ms/320)),6)*.03;
+ h.clearRect(0,0,540,500);h.save();h.translate(270,240);h.scale(d,d);h.translate(-270,-240);h.font='17px Kalam,sans-serif';
+ kataHati.forEach(([k,x,y],i)=>{h.globalAlpha=Math.max(0,Math.min(1,T*2.5-i*7%kataHati.length*.18,14-T));h.fillStyle=['#ffd9e2','#ff8fab','#fff1dc','#f4637e'][i%4];h.fillText(k,x,y)});h.restore()}
+function hidup(ms){if(document.querySelector('main').classList.contains('buka')){if(!mulai)mulai=ms;buket(ms);hati(ms)}requestAnimationFrame(hidup)}
+requestAnimationFrame(hidup);
+</script></body></html>
